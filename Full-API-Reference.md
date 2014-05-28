@@ -20,7 +20,6 @@ Below is the terms we are using in this documents. You may not see it before, or
 3rd party applications have 2 ways to authenticate themselves. They are _Device Id/Password_ and _Security Token_. Both way, the developers have to submit one of them along with HTTP request for each call. The device id and device password authentication works for a server side programming environment, because malicious users are not able to intercept them. However, for a client side programming, we highly recommend to use the security token. Security token is only one-time use, so that it's more secure. Below is the sample code to exchange security token from PayFabric. 
 
 ```c#
-//create token
 var url =  "http://www.payfabric.com/rest/v1/api/token/create";
 HttpWebRequest httpWebRequest = WebRequest.Create(url) as HttpWebRequest;
 httpWebRequest.ContentType = "application/json; charset=utf-8";
@@ -75,7 +74,6 @@ Catch (Exception ex)
 
 #Payment APIs
 
-* [Retrieve a security token](https://www.payfabric.com)
 * [Create a transaction](https://www.payfabric.com)
 * [Update a transaction](https://www.payfabric.com)
 * [Process a transaction by transaction key](https://www.payfabric.com)
