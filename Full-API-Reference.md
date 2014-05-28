@@ -1,4 +1,6 @@
 #Overview
+PayFabric APIs are organized around Representational State Transfer (**REST**) architecture and are designed to have predictable, resource-oriented URLs and use HTTP response codes to indicate API errors. Below are the API endpoints which are useful for developers.
+
 1. Live Server:    https://www.payfabric.com/rest/v1/api
 1. Sandbox Server: https://sandbox.payfabric.com/rest/v1/api
 1. API Help: https://www.payfabric.com/rest/v1/api/help
@@ -73,6 +75,10 @@ Catch (Exception ex)
 ```
 
 #Payment APIs
+
+
+> Before drilling down to each API, you may want to get familiar with all the [JSON Objects](https://www.payfabric.com) we are heavily using as payload of request and response. 
+
 
 * [Create a transaction](https://www.payfabric.com)
 * [Update a transaction](https://www.payfabric.com)
