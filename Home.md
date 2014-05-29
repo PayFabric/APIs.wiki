@@ -14,5 +14,5 @@ Before programming with PayFabric, you need a PayFabric account to get started. 
 # Chapters
 * [API References](https://github.com/PayFabric/API-Samples/wiki/API-References)
 * [API Objects](https://github.com/PayFabric/API-Samples/wiki/API-Objects)
-* [Level 2&3 Fields]()
-* [Show Cases]()
+* Level 2&3 Fields
+* Show Cases
