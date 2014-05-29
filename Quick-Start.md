@@ -14,3 +14,6 @@ If your organization is going to send receipt to end customer once a payment is 
 There're complicated cases which level 2&3 fields invovled. You might know some gateways or bank processors offer lower transaction fee if merchants submit level 2 and level 3 fields, however your transactons may be downgraded because some fields are missing. PayFabric is able to help you out by this feature:
 * [Prevent Transaction Downgraded](#)
 
+
+# Register PayFabric Account
+R
