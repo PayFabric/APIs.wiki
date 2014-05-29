@@ -37,7 +37,7 @@ CardHolder object represents the person who owns a card. This object is always i
 ##[Card](#card)
 Card object represents a **CreditCard** , **ECheck ** or **ACH** in customer wallet. 
 
-| Attribute  | Data Type  | Definition
+| Attribute  | DataType  | Definition
 | -----------------|:-------------| :---------| 
 | ID              | Guid | Unique identifier for this record  | 
 | Tender*          | Options | Tender type. Options are CreditCard, ECheck, or ACH |
@@ -63,4 +63,20 @@ Card object represents a **CreditCard** , **ECheck ** or **ACH** in customer wal
 | UserDefined4    | String | User Defined field 4 |  
 
 ##[Transaction Response](#transactionresponse)
-3rd party applications submit payment transaction to and get response from PayFabric. The response string is encoded into JSON object.
+3rd party applications submit payment transaction to and get response from PayFabric. The response string is encoded into JSON object. Most of the data fields below come from gateway.
+
+
+| Attribute  | Data Type| Definition
+| -----------|:---------| :---------| 
+| TrxKey| String | PayFabric transaction key  | 
+| AuthCode| String | Authorization code comes from gateway |
+| Status       | String | Status string comes from gateway. Possible values are "Approved", "Denied", "Declined", "Failure", "More Info"|  
+| ResultCode      | String | Result code comes from gateway|  
+| Message | String | Response message comes from gateway|  
+| OriginationID| String | Payment unique identifier comes from gateway|  
+| TrxDate| String | Transaction date comes from FirstData|  
+| RespTrxTag| String | Social security number|  
+| CVV2Response| String | Verification status code of cvc code which comes from gateway|  
+| AVSZipResponse| String | Verification status code of zip code which comes from gateway|  
+| AVSAddressResponse| String | Verification status code of billing address which comes from gateway|  
+| IAVSAddressResponse| String | |  
