@@ -53,7 +53,7 @@ It is for sure you will encounter exceptions occasionally. The HTTP request to P
 | 400 Bad Request | Normally, this is because you requested a wrong URL |
 | 401 Unauthorized| Your authentication string (either device id/password or security token is wrong)|  
 | 412 Precondition Failed| Missing fields or mandatory parameters|  
-| 500 Internal Server Error| Ooop, this is our fault and we're going to fix it |
+| 500 Internal Server Error| Oops, this is our fault and we're going to fix it |
 
 Some programming languages such as .NET are going to throw run-time exception when receive response codes other than 200. In this case the developers may want to catch these exceptions so that application will exit gracefully. Below is the .NET sample code for exception handling, 
 ```c#
