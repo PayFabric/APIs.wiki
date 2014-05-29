@@ -81,9 +81,30 @@ Card object represents a **CreditCard** , **ECheck ** in customer wallet.
 | AVSAddressResponse   | String | Verification status code of billing address which comes from gateway|  
 | IAVSAddressResponse  | String | Bank will ignore address verification if the billing address is an international address. This field comes from gateway to indicate whether it is international|  
 
+##[STO](#sto)
+STO stands for Simple Transaction Object. It's a lightweight JSON object including key fields to find a transaction object. The purpose of this object is to reduce the size of data stream. Below is the definition for this object.
+
+| Attribute       | DataType| Definition
+| :-----------    |:---------| :---------| 
+| Key             | String | PayFabric transaction key  | 
+| OriginationID   | String | Payment unique identifier comes from gateway |
+| Status          | String | Status string comes from gateway. Possible values are "Approved", "Denied", "Declined", "Failure", "More Info"|  
+| TrxDate         | String | Transaction date|  
+| Type            | String | Transaction type. The possible values are "Sale","Book","Ship","Void","Credit", and so on.| 
+
+##[Document](#document)
+Document object represents invoice, order, or others entities which a payment paid against with. Many of gateways require merchants to submit transaction fields from a document. In this case, this object will be in use for this reason. It wraps "Header" fields, "Lines" fields, as well as "UserDefined" fields of a document. We have a page explaining the document fields, a.k.a, [Level 2&3 Fields]()
+
+| Attribute       | DataType| Definition
+| :-----------    |:---------| :---------| 
+| Head            | Array | An array of key-value pairs.Usually, the key-value pairs represent the level 2 fields to submit to the gateway.| 
+| Lines           | Array | An array of columns object.The columns objects represent the columns that belong to a specific line. Usually the columns objects represent the level 3 fields that you can submit to the gateway.|
+| Columns         | Array | An array of key-value pairs. The key-value pairs represent the level 3 fields to submit to the gateway.|
+| UserDefined     | String | Up to 50 key value pairs can be stored in this object.| 
+
+
 ##[Transaction](#trx)
 Transaction object is probably the most important part among all objects. It represents a payment transaction that will submit from 3rd party applications and pass through PayFabric.
-
 
 | Attribute  | DataType| Definition
 | :-----------|:---------| :---------| 
@@ -96,9 +117,9 @@ Transaction object is probably the most important part among all objects. It rep
 | Tender| String | Tender type. Such as "CreditCard", "ECheck"|  
 | Type| String | Transaction type. The possible values are "Sale","Book","Ship","Void","Credit", and so on. |  
 | BatchNumber| String | Batch number name. You may want to understand more about [Batch Processing]().|  
-| PayDate| Date| Transaction date|  
 | ModifiedOn | Date| Date time that this transaction was last modified|  
 | [Shipto](#address)|Object| Shipping address|  
 | ReqAuthCode | String | Required for "Force" transactions |
 | ReqOriginid | String | Required for "Void", "Ship" transactions |
 | ReqTrxTag | String | Required by FirstData for "Void", "Ship" transactions|
+| [TrxResponse](#transactionresponse) | Object | Transaction response from gateway|
