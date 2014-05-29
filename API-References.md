@@ -5,19 +5,6 @@ PayFabric APIs are organized around Representational State Transfer (**REST**) a
 1. Sandbox Server: https://sandbox.payfabric.com/rest/v1/api
 1. API Help: https://www.payfabric.com/rest/v1/api/help
 
-#Glossary
-
-Below is the terms we are using in this documents. You may not see it before, or we will give different meaning other than you previously know about.
-
-| Terms        | Definition| 
-| -------------|:-------------| 
-| Gateway| Payment gateway such as PayPal, FirstData, and so on | 
-| Transaction| Payment transaction submitted to PayFabric | 
-| Wallet | Token string is submitted along with API call for authentication |
-| Device ID| A Guid to identify different applications or websites under one merchant account|  
-| Device Password| Each device has one. Required when exchanging security token with PayFabric|  
-| Security Token| Token string is submitted along with API call for authentication |
-
 #Authentication
 
 3rd party applications have 2 ways to authenticate themselves. They are _Device Id/Password_ and _Security Token_. Both way, the developers have to submit one of them along with HTTP request for each call. The device id and device password authentication works for a server side programming environment, because malicious users are not able to intercept them. However, for a client side programming, we highly recommend to use the security token. Security token is only one-time use, so that it's more secure. Below is the sample code to exchange security token from PayFabric. 
