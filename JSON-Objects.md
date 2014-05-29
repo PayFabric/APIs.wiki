@@ -67,7 +67,7 @@ Card object represents a **CreditCard** , **ECheck ** or **ACH** in customer wal
 
 
 | Attribute  | DataType| Definition
-| -----------|:---------| :---------| 
+| :-----------|:---------| :---------| 
 | TrxKey| String | PayFabric transaction key  | 
 | AuthCode| String | Authorization code comes from gateway |
 | Status       | String | Status string comes from gateway. Possible values are "Approved", "Denied", "Declined", "Failure", "More Info"|  
