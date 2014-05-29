@@ -61,3 +61,6 @@ Card object represents a **CreditCard** , **ECheck ** or **ACH** in customer wal
 | UserDefined2    | String | User Defined field 2 |  
 | UserDefined3    | String | User Defined field 3 |  
 | UserDefined4    | String | User Defined field 4 |  
+
+##[Transaction Response](#transactionresponse)
+3rd party applications submit payment transaction to and get response from PayFabric. The response string is encoded into JSON object.
