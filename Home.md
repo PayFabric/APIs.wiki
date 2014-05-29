@@ -1,24 +1,17 @@
-# Overview
-PayFabric is an out-of-box application and a full featured API that facilitates merchants to integrate their application with PayFabric. The applications, which can utilize PayFabric, can vary from B2X web store applications to enterprise ERP systems. 
+# Summary
+Audiences of this document are developers who are ready to add payment features into their desktop applications, web applications, or mobile applications. PayFabric has below outstanding features which can complete the integration quickly and gracefully.
 
 # Features
-The PayFabric application and API web service calls are hosted on the Amazon cloud computing infrastructure, which offers reliable and secure services.
-Using the features of PayFabric, the 3rd party applications can:
-* Process payment transaction with Level 2/3 fields support.
-* Utilize a full-featured payment API that support various payment gateway.
-* Use hosted payment page and wallet page which avoid PCI compliance issues.
-* Batch process the payment transactions.
 
-# Prerequisites
-Before you integrate your application with PayFabric, ensure that you have the following:
-* A merchant account of PayFabric.
-* A Setup ID in PayFabric Portal.
-* Basic knowledge in HTML.
-* Basic programming experience.
+* Full featured and flexible payment APIs.
+* Support many and growing gateways.
+* PCI Compliance right way with Hosted Payment Page.
+* Support customer wallet.
+* Fully customizable hosted pages.
+
+Before programming with PayFabric, you need a PayFabric account to get started. We have a [Quick Start](https://github.com/PayFabric/API-Samples/wiki/Quick-Start) to guide you through the preparations. 
 
 # Chapters
-Below is the topics we include in this document, that will help to get you through PayFabric Integration
-* [Quick Start with PayFabric](https://github.com/NodusTest/samples/wiki/Quick-Start)
-* APIs
-* Transaction Fields
-* Show Cases
+* [API References](https://github.com/PayFabric/API-Samples/wiki/API-References)
+* [Level 2&3 Fields]
+* [Show Cases]
