@@ -115,18 +115,28 @@ Transaction object is probably the most important part among all objects. It rep
 
 | Attribute  | DataType| Definition
 | :-----------|:---------| :---------| 
-| Key| String | PayFabric transaction key  | 
-| Amount*| Float| Transaction amount |
-| Customer*| String | Customer name|  
-| Currency | String | Currency code, such as "USD"|  
-| [Card](#card) | Object | Card info. If using existing card, just need set the ID fields, otherwise, developer has to submit all fields|  
-| SetupId| String | Gateway account profile name. This name is configurable on PayFabric Portal.|  
-| Tender| String | Tender type. Such as "CreditCard", "ECheck"|  
-| Type| String | Transaction type. The possible values are "Sale","Book","Ship","Void","Credit", and so on. |  
-| BatchNumber| String | Batch number name. You may want to understand more about [Batch Processing]().|  
-| ModifiedOn | Date| Date time that this transaction was last modified|  
-| [Shipto](#address)|Object| Shipping address|  
-| ReqAuthCode | String | Required for "Force" transactions |
-| ReqOriginid | String | Required for "Void", "Ship" transactions |
-| ReqTrxTag | String | Required by FirstData for "Void", "Ship" transactions|
+| Key             | String | PayFabric transaction key  | 
+| Amount*         | Float| Transaction amount |
+| Customer*       | String | Customer name|  
+| Currency*       | String | Currency code, such as "USD"|  
+| [Card](#card)*  | Object | Card info. If using existing card, just need set the ID fields, otherwise, developer has to submit all fields|  
+| SetupId*        | String | Gateway account profile name. This name is configurable on PayFabric Portal.|  
+| Tender*         | String | Tender type. Such as "CreditCard", "ECheck"|  
+| Type*           | String | Transaction type. The possible values are "Sale","Book","Ship","Void","Credit", and so on. |  
+| BatchNumber     | String | Batch number name. You may want to understand more about [Batch Processing]().|  
+| ModifiedOn      | Date| Date time that this transaction was last modified|  
+| [Shipto](#address)   | Object| Shipping address|  
+| ReqAuthCode          | String | Required for "Force" transactions |
+| ReqOriginid          | String | Required for "Void", "Ship" transactions |
+| ReqTrxTag            | String | Required by FirstData for "Void", "Ship" transactions|
 | [TrxResponse](#transactionresponse) | Object | Transaction response from gateway|
+| [Document](#document)| Object | Level 2&3 transaction fields, as well as User Defined |
+| [ReferenceTrxs](#sto)| Array  | Array of a Simple Transaction Object which represents the original transactions. Value is Set if this transaction is a ref transaction.|
+| TrxUserDefine1       | String | User Defined field 1 |
+| TrxUserDefine2       | String | User Defined field 2 |
+| TrxUserDefine3       | String | User Defined field 3 |
+| TrxUserDefine4       | String | User Defined field 4 |
+
+> The Require fields above only applies the API of [Process a Transaction]() which will submit transaction fields to gateway, however, if developers are just saving transactions on PayFabric without processing via API [Create a Transaction](), these field requirements won't apply.
+
+ 
