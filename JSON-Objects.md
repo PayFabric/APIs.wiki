@@ -66,7 +66,7 @@ Card object represents a **CreditCard** , **ECheck ** or **ACH** in customer wal
 3rd party applications submit payment transaction to and get response from PayFabric. The response string is encoded into JSON object. Most of the data fields below come from gateway.
 
 
-| Attribute  | Data Type| Definition
+| Attribute  | DataType| Definition
 | -----------|:---------| :---------| 
 | TrxKey| String | PayFabric transaction key  | 
 | AuthCode| String | Authorization code comes from gateway |
@@ -74,9 +74,9 @@ Card object represents a **CreditCard** , **ECheck ** or **ACH** in customer wal
 | ResultCode      | String | Result code comes from gateway|  
 | Message | String | Response message comes from gateway|  
 | OriginationID| String | Payment unique identifier comes from gateway|  
-| TrxDate| String | Transaction date comes from FirstData|  
-| RespTrxTag| String | Social security number|  
+| TrxDate| String | Transaction date|  
+| RespTrxTag| String | A tag value comes from FirstData, which is required to submit along with a ref transaction |  
 | CVV2Response| String | Verification status code of cvc code which comes from gateway|  
 | AVSZipResponse| String | Verification status code of zip code which comes from gateway|  
 | AVSAddressResponse| String | Verification status code of billing address which comes from gateway|  
-| IAVSAddressResponse| String | |  
+| IAVSAddressResponse| String | Bank will ignore address verification if the billing address is an international address. This field comes from gateway to indicate whether it is international|  
