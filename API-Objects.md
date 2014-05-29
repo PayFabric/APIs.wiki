@@ -102,85 +102,13 @@ Document object represents invoice, order, or others entities which a payment pa
 | Columns         | Array | An array of key-value pairs. The key-value pairs represent the level 3 fields to submit to the gateway.|
 | UserDefined     | String | Up to 50 key value pairs can be stored in this object.| 
 
-To better understand this object, please read following sample JSON text.
-```c#
-{
-  "Head": [
-    {
-      "Name": "PONumber",
-      "Value": ""
-    },
-    {
-      "Name": "Tax Amount",
-      "Value": ""
-    },
-    {
-      "Name": "Cust VAT No",
-      "Value": ""
-    },
-    {
-      "Name": "Ship-To Zip",
-      "Value": ""
-    },
-    {
-      "Name": "Ship-From Zip",
-      "Value": ""
-    }
-  ],
-  "Lines": [
-    {
-      "Columns": [
-        {
-          "Name": "ItemQuantity",
-          "Value": "2"
-        },
-        {
-          "Name": "ItemUPC",
-          "Value": "24X IDE"
-        },
-        {
-          "Name": "ItemDesc",
-          "Value": ""
-        },
-        {
-          "Name": "ItemUOM",
-          "Value": ""
-        },
-        {
-          "Name": "ItemCost",
-          "Value": "30"
-        },
-        {
-          "Name": "ItemCommodityCode",
-          "Value": "24XIDE"
-        },
-        {
-          "Name": "ItemTaxRate",
-          "Value": "1"
-        },
-        {
-          "Name": "ItemTaxAmount",
-          "Value": "5"
-        },
-        {
-          "Name": "ItemDiscount",
-          "Value": "3"
-        },
-        {
-          "Name": "ItemAmount",
-          "Value": ""
-        },
-        {
-          "Name": "ItemProdCode",
-          "Value": ""
-        }
-      ],
-      "UserDefined": []
-    }
-  ],
-  "UserDefined": []
-}
-```
+To better understand this object, please read our sample JSON text for level 2&3 fields.
+* [FirstData]()
+* [FirstData GGe4]()
+* [PayflowPro]()
+* [USAePay]()
+* [Authorize.Net]()
+
 
 ##[Transaction](#trx)
 Transaction object is probably the most important part among all objects. It represents a payment transaction that will submit from 3rd party applications and pass through PayFabric.
