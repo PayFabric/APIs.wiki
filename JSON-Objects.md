@@ -4,8 +4,8 @@ PayFabric API wraps payload into JSON object for HTTP request and response. Belo
 ##[Address](#address)
 Address object represents the shipping or billing address. This object may be included as a child attribute of other objects.
 
-| Attribute  | Data Type| Definition
-| -----------|:---------| :---------| 
+| Attribute  | Data Type| Definition|
+| :-----------|:---------| :---------| 
 | ID         | Guid | Unique identifier for this record | 
 | Customer*   | String | Customer name this address record belong to|
 | Country*    | String | Country name|  
@@ -27,7 +27,7 @@ Address object represents the shipping or billing address. This object may be in
 CardHolder object represents the person who owns a card. This object is always included as a child object of Card. Please notes "DriverLicense" and "SSN" will be encrypted and won't expose outside PayFabric.
 
 | Attribute  | Data Type| Definition
-| -----------|:---------| :---------| 
+| :-----------|:---------| :---------| 
 | DriverLicense   | String | Driver license  | 
 | FirstName*      | String | First name |
 | LastName*       | String | Last name|  
@@ -35,12 +35,12 @@ CardHolder object represents the person who owns a card. This object is always i
 | SSN             | String | Social security number|  
 
 ##[Card](#card)
-Card object represents a **CreditCard** , **ECheck ** or **ACH** in customer wallet. 
+Card object represents a **CreditCard** , **ECheck ** in customer wallet. 
 
 | Attribute  | DataType  | Definition
-| -----------------|:-------------| :---------| 
+| :-----------------|:-------------| :---------| 
 | ID              | Guid | Unique identifier for this record  | 
-| Tender*          | Options | Tender type. Options are CreditCard, ECheck, or ACH |
+| Tender*          | Options | Tender type. Options are CreditCard, ECheck |
 | Customer*        | String | Customer name|  
 | Account*         | String | CreditCard number, or eCheck/ACH account. Plain text is required for create operation, however it returns masked number when you retrieve it back. |  
 | ExpDate*         | String | CreditCard expiration date with format "MMyy". CreditCard Only.|  
@@ -68,15 +68,37 @@ Card object represents a **CreditCard** , **ECheck ** or **ACH** in customer wal
 
 | Attribute  | DataType| Definition
 | :-----------|:---------| :---------| 
-| TrxKey| String | PayFabric transaction key  | 
-| AuthCode| String | Authorization code comes from gateway |
-| Status       | String | Status string comes from gateway. Possible values are "Approved", "Denied", "Declined", "Failure", "More Info"|  
-| ResultCode      | String | Result code comes from gateway|  
-| Message | String | Response message comes from gateway|  
-| OriginationID| String | Payment unique identifier comes from gateway|  
-| TrxDate| String | Transaction date|  
-| RespTrxTag| String | A tag value comes from FirstData, which is required to submit along with a ref transaction |  
-| CVV2Response| String | Verification status code of cvc code which comes from gateway|  
-| AVSZipResponse| String | Verification status code of zip code which comes from gateway|  
-| AVSAddressResponse| String | Verification status code of billing address which comes from gateway|  
-| IAVSAddressResponse| String | Bank will ignore address verification if the billing address is an international address. This field comes from gateway to indicate whether it is international|  
+| TrxKey               | String | PayFabric transaction key  | 
+| AuthCode             | String | Authorization code comes from gateway |
+| Status               | String | Status string comes from gateway. Possible values are "Approved", "Denied", "Declined", "Failure", "More Info"|  
+| ResultCode           | String | Result code comes from gateway|  
+| Message              | String | Response message comes from gateway|  
+| OriginationID        | String | Payment unique identifier comes from gateway|  
+| TrxDate              | String | Transaction date|  
+| RespTrxTag           | String | A tag value comes from FirstData, which is required to submit along with a ref transaction |  
+| CVV2Response         | String | Verification status code of cvc code which comes from gateway|  
+| AVSZipResponse       | String | Verification status code of zip code which comes from gateway|  
+| AVSAddressResponse   | String | Verification status code of billing address which comes from gateway|  
+| IAVSAddressResponse  | String | Bank will ignore address verification if the billing address is an international address. This field comes from gateway to indicate whether it is international|  
+
+##[Transaction](#trx)
+Transaction object is probably the most important part among all objects. It represents a payment transaction that will submit from 3rd party applications and pass through PayFabric.
+
+
+| Attribute  | DataType| Definition
+| :-----------|:---------| :---------| 
+| Key| String | PayFabric transaction key  | 
+| Amount*| Float| Transaction amount |
+| Customer*| String | Customer name|  
+| Currency | String | Currency code, such as "USD"|  
+| [Card](#card) | Object | Card info. If using existing card, just need set the ID fields, otherwise, developer has to submit all fields|  
+| SetupId| String | Gateway account profile name. This name is configurable on PayFabric Portal.|  
+| Tender| String | Tender type. Such as "CreditCard", "ECheck"|  
+| Type| String | Transaction type. The possible values are "Sale","Book","Ship","Void","Credit", and so on. |  
+| BatchNumber| String | Batch number name. You may want to understand more about [Batch Processing]().|  
+| PayDate| Date| Transaction date|  
+| ModifiedOn | Date| Date time that this transaction was last modified|  
+| [Shipto](#address)|Object| Shipping address|  
+| ReqAuthCode | String | Required for "Force" transactions |
+| ReqOriginid | String | Required for "Void", "Ship" transactions |
+| ReqTrxTag | String | Required by FirstData for "Void", "Ship" transactions|
