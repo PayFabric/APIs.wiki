@@ -1,7 +1,7 @@
 #Summary
 PayFabric API wraps payload into JSON object for HTTP request and response. Below lists these objects and their attributes. Please notes that fields will have a suffix "*", if they are required by PayFabric when posted to create a new record.
 
-##Address
+##[Address](#address)
 Address object represents the shipping or billing address. This object may be included as a child attribute of other objects.
 
 | Attribute  | Data Type| Definition
@@ -23,7 +23,7 @@ Address object represents the shipping or billing address. This object may be in
 * [Retrieve shipping addresses by customer]()
 * [Retrieve a shipping address by id]()
 
-##Card Holder
+##[CardHolder](#cardholder)
 CardHolder object represents the person who owns a card. This object is always included as a child object of Card. Please notes "DriverLicense" and "SSN" will be encrypted and won't expose outside PayFabric.
 
 | Attribute  | Data Type| Definition
@@ -37,23 +37,23 @@ CardHolder object represents the person who owns a card. This object is always i
 ##[Card](#card)
 Card object represents a **CreditCard** , **ECheck ** or **ACH** in customer wallet. 
 
-| Attribute  | Data Type| Definition
-| -----------|:---------| :---------| 
+| Attribute  | Data Type  | Definition
+| -----------------|:-------------| :---------| 
 | ID              | Guid | Unique identifier for this record  | 
-| Tender          | Options | Tender type. Options are CreditCard, ECheck, or ACH |
-| Customer        | String | Customer name|  
-| Account         | String | CreditCard number, or eCheck/ACH account. Plain text is required for create operation, however it returns masked number when you retrieve it back. |  
-| ExpDate         | String | CreditCard expiration date. CreditCard Only|  
+| Tender*          | Options | Tender type. Options are CreditCard, ECheck, or ACH |
+| Customer*        | String | Customer name|  
+| Account*         | String | CreditCard number, or eCheck/ACH account. Plain text is required for create operation, however it returns masked number when you retrieve it back. |  
+| ExpDate*         | String | CreditCard expiration date with format "MMyy". CreditCard Only.|  
 | CVC             | String | CVC code. CreditCard Only |  
 | StartDate       | Date   | Start date of a credit card. CreditCard Only|  
-| CheckNumber     | String | Check number. eCheck Only. Plain text is required for create operation, however it returns masked number when you retrieve it back.|  
-| AccountType     | String | ACH account type. ACH Only|  
-| Aba             | String | Bank Routing Number. For ACH and eCheck|  
+| CheckNumber*     | String | Check number. eCheck Only.|  
+| AccountType*     | String | ACH account type. ACH Only.|  
+| Aba*             | String | Bank Routing Number. ACH and eCheck Only|  
 | CardName        | String | Visa, MasterCard, and so on. CreditCard Only| 
-| IsDefaultCard   | String | Indicate whether this is a default card for a customer|  
-| IsLocked        | String | Indicate whether this card is locked|  
-| IsSaveCard      | String | Indicate whether to store this card into wallet. Valid only if card object is included as child attribute as [creating a new transaction]()|  
-| ModifiedOn      | String | Modified date of this record|  
+| IsDefaultCard   | Boolean | Indicate whether this is a default card for a customer. Default is false|  
+| IsLocked        | Boolean | Indicate whether this card is locked. Default is false.|  
+| IsSaveCard      | Boolean | Indicate whether to store this card into wallet. Valid only if card object is included as child attribute as [Creating a new transaction]()|  
+| ModifiedOn      | Date | Modified date of this record|  
 | CardHolder*      | Object | Card holder object|  
 | Billto          | Object | Address object. The required rule of address object will apply once if it is not NULL.| 
 | Identifier      | String | Left to developers to identify this card|  
