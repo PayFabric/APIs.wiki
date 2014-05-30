@@ -5,7 +5,7 @@ To start integration with PayFabric, developers will have to pre-configure somet
 * [Setup a Gateway Account](#)
 
 ## [Register PayFabric Account](#register)
-The process of registering an account of PayFabric is almost the same with other web applications in general. You will navigate your browser to https://sandbox.payfabric.com or https://www.payfabric.com, click sign up link, and populate all necessary fields of registration form to submit. Later, you will receive an activation email from support@payfabric.com, which contains an activation link you have to confirm your registration. If everything goes fine, you can login PayFabric portal with your activated account.
+The process of registering an account of PayFabric is almost the same with other web applications in general. You will navigate your browser to ``https://sandbox.payfabric.com`` or ``https://www.payfabric.com``, click sign up link, and populate all necessary fields of registration form to submit. Later, you will receive an activation email from support@payfabric.com, which contains an activation link you have to confirm your registration. If everything goes fine, you can login PayFabric portal with your activated account.
 
 ## [Define Devices](#definedevice)
 You may want to go back [Glossary](https://github.com/PayFabric/API-Samples/wiki#glossary) to review the concepts of "Device ID" and "Device Password". Developers have to create at least one device before consuming Payment APIs. To populate a new Device ID, navigate through **Main > DEV Central > Devices**. Below screen is what you will get if everything goes fine.
