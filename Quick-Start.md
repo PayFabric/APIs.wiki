@@ -19,6 +19,29 @@ There're complicated cases which level 2&3 fields invovled. You might know some 
 The process of registering an account of PayFabric is almost the same with other web applications in general. You will navigate your browser to https://sandbox.payfabric.com or https://www.payfabric.com, click sign up link, and populate all necessary fields of registration form to submit. Later, you will receive an activation email from support@payfabric.com, which contains an activation link you have to confirm your registration. If everything goes fine, you can login PayFabric portal with your activated account.
 
 # [Define Devices](#definedevice)
-You may want to go back [Glossary](https://github.com/PayFabric/API-Samples/wiki#glossary) to review the concepts of "Device ID" and "Device Password". Developers have to create at least one device before consuming Payment APIs. 
+You may want to go back [Glossary](https://github.com/PayFabric/API-Samples/wiki#glossary) to review the concepts of "Device ID" and "Device Password". Developers have to create at least one device before consuming Payment APIs. To populate a new Device ID, navigate through **Main > DEV Central > Devices**. Below screen is what you will get if everything goes fine.
+
+device.jpg goes here >>>
+
+By clicking "Generate" button on the top left corner, the data entry form will be displayed. And you will populate the "Device Name", "Password", and "Confirm Password". Once you successfully submitting the new record, a Device ID will be created and displayed in the gridview below. 
+
+> Please keep your device id and password secure. If it's possible, you will want to change the device password periodically to improve the security level.
+
 
 # [Setup Gateway Account](#gatewayaccount)
+Merchant's gateway account information has to be encrypted and stored into PayFabric before any payment transaction can be successfully submitted onto. By navigating through **Main > Configuration > Gateway Account Profiles**, you can open the page to create new gateway account profile just like below.
+
+Gateway1.jpg goes here >>>
+
+By clicking the button "Create", the below screen is displayed to you. You will populate the form fields one by one.
+
+gateway2.png goes here >>>
+
+The 4 fields above the section "Gateway Fields" are required by PayFabric system, whereas, those fields within the "Gateway Fields" section are required by gateway. So that, for different gateways, the gateway fields are totally different. The explanation of PayFabric fields are as below, and we will introduce the gateway fields in seperate chapters.
+
+| Field Name    | Definition| 
+| :-------------|:-------------| 
+| Name| Payment gateway such as PayPal, FirstData, and so on | 
+| Connector| Payment transaction submitted to PayFabric | 
+| Processor| Token string is submitted along with API call for authentication |
+| Card Class| A Guid to identify different applications or websites under one merchant account|  
