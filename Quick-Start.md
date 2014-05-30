@@ -33,7 +33,7 @@ Merchant's gateway account information has to be encrypted and stored into PayFa
 
 Gateway1.jpg goes here >>>
 
-By clicking the button "Create", the below screen is displayed to you. You will populate the form fields one by one.
+By clicking the button "Create", the below screen is displayed to you. You will populate all fields in the form.
 
 gateway2.png goes here >>>
 
@@ -41,7 +41,9 @@ The 4 fields above the section "Gateway Fields" are required by PayFabric system
 
 | Field Name    | Definition| 
 | :-------------|:-------------| 
-| Name| Payment gateway such as PayPal, FirstData, and so on | 
-| Connector| Payment transaction submitted to PayFabric | 
-| Processor| Token string is submitted along with API call for authentication |
-| Card Class| A Guid to identify different applications or websites under one merchant account|  
+| Name          | Gateway account profile name to identify the record. Must be unique. | 
+| Connector     | Corresponding to payment gateways supported by PayFabric | 
+| Processor     | Filtered by Connector. These are corresponding to the bank processors belong to a specific payment gateway. |
+| Card Class    | Credit or ECheck. These are tender types this connector and process can support.|  
+
+By picking up one connector, "Gateway Fields" section is displayed right away, which merchant will populate the neccessary fields.
