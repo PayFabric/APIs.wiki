@@ -44,6 +44,6 @@ The 4 fields above the section "Gateway Fields" are required by PayFabric system
 | Name          | Gateway account profile name to identify the record. Must be unique. | 
 | Connector     | Corresponding to payment gateways supported by PayFabric | 
 | Processor     | Filtered by Connector. These are corresponding to the bank processors belong to a specific payment gateway. |
-| Card Class    | Credit or ECheck. These are tender types this connector and process can support.|  
+| CardClass    | Credit or ECheck. These are tender types this connector and process can support.|  
 
 By picking up one connector, "Gateway Fields" section is displayed right away, which merchant will populate the neccessary fields. The details for the gateway fields are beyond the scope of this page, however you can drill down to them in [Gateway Fields Guide](#).
