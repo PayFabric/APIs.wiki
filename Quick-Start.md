@@ -40,7 +40,7 @@ gateway2.png goes here >>>
 The 4 fields above the section "Gateway Fields" are required by PayFabric system, whereas, those fields within the "Gateway Fields" section are required by gateway. So that, for different gateways, the gateway fields are totally different. The explanation of PayFabric fields are as below, and we will introduce the gateway fields in seperate chapters.
 
 | Field         | Definition   | 
-| :-------------|:-------------| 
+| :--------------------|:-------------| 
 | Name          | Gateway account profile name to identify the record. Must be unique. | 
 | Connector     | Corresponding to payment gateways supported by PayFabric | 
 | Processor     | Filtered by Connector. These are corresponding to the bank processors belong to a specific payment gateway. |
