@@ -72,7 +72,7 @@ You must make sure the transaction key you are going to process is previously cr
 #### Related Reading
 * [Exception Messages](#)
 
-### [Process a Transaction by transaction object](#)
+### [Process a Transaction by Transaction Object](#)
 Besides processing a payment transaction by several steps, PayFabric also offers an API call that can submit and process transaction within one internet round trip, as below.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/transaction/process`
