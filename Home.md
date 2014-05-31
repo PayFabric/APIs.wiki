@@ -119,7 +119,9 @@ To reduce the effort of PCI compliance audit, merchants can store customer credi
 // Sample response
 {
 	"Message":"",
-	"Result":"1627aea5-8e0a-4371-9022-9b504344e724"   // New card unique identifier kept by merchant
+        
+        // New card unique identifier kept by merchant
+	"Result":"1627aea5-8e0a-4371-9022-9b504344e724"   
 }
 ```
 
