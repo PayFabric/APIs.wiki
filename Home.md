@@ -4,7 +4,7 @@
 * `Card` in this article not only refers to Credit Card, but also ECheck.
 * [Authentication](#) is required by every method calls.
 
-#### [Create a new Transaction](#createtrx)
+#### [Create a new Transaction](#)
 To create and save a new payment transaction on PayFabric without submitting to pament gateway. 
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/transaction/create`
@@ -21,7 +21,7 @@ To create and save a new payment transaction on PayFabric without submitting to 
 }
 ```
 
-#### [Update a Transaction](#updatetrx)
+#### [Update a Transaction](#)
 Update an existing transaction before it's processed. Once a transaction is processed, only the "UserDefined" fields can be updated. 
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/transaction/update`
@@ -38,7 +38,7 @@ Update an existing transaction before it's processed. Once a transaction is proc
 }
 ```
 
-#### [Process a Transaction by transaction key](#proctrx1)
+#### [Process a Transaction by Transaction Key](#)
 You must make sure the transaction key you are going to process is previously created and saved on PayFabric, as well as all [required fields](#) have been set already.  
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/transaction/process/{trx_key}`
@@ -66,7 +66,7 @@ You must make sure the transaction key you are going to process is previously cr
 }
 ```
 
-#### [Process a Transaction by transaction object](#proctrx2)
+#### [Process a Transaction by transaction object](#)
 Besides processing a payment transaction by several steps, PayFabric also offers an API call that can submit and process transaction within one internet round trip, as below.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/transaction/process`
@@ -94,7 +94,7 @@ Besides processing a payment transaction by several steps, PayFabric also offers
 }
 ```
 
-#### [Retrieve a Transaction](#gettrx)
+#### [Retrieve a Transaction](#)
 You can retrieve a transaction from the PayFabric server by providing the transaction key.In the retrieved transaction details, you will receive the credit card or account number in a masked format. Even if the Transaction object includes the Card object, PayFabric does not return the credit card or account number in a plain text format.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/transaction/{trx_key}`
@@ -105,7 +105,7 @@ You can retrieve a transaction from the PayFabric server by providing the transa
 * Sample Code: [`C#`](#) [`PHP`](#) [`Java`](#) [`Python`](#) [`jQuery`](#)
 * Response: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#trx)
 
-#### [Add a Card Into Wallet](#addcard)
+#### [Add a Card Into Wallet](#)
 To reduce the effort of PCI compliance audit, merchants can store customer credit card into PayFabric by this API call. For more secure way, please read [Integration with Hosted Wallet Page](#).
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/wallet/create`
@@ -125,7 +125,7 @@ To reduce the effort of PCI compliance audit, merchants can store customer credi
 }
 ```
 
-#### [Update an Existing Card](#updatecard)
+#### [Update an Existing Card](#)
 Of course PayFabric also supports merchant update an existing card. However for some reasons, card number is not able to be updated. If you must update card number, you have to delete the existing and create a new one.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/wallet/update`
@@ -142,7 +142,7 @@ Of course PayFabric also supports merchant update an existing card. However for 
 }
 ```
 
-#### [Remove a Card](#deletecard)
+#### [Remove a Card](#)
 Removed card is not recovable.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/wallet/delete/{id}`
@@ -159,7 +159,7 @@ Removed card is not recovable.
 }
 ```
 
-#### [Retrieve Cards By Customer](#allcards)
+#### [Retrieve Cards By Customer](#)
 It's a common scenario that retrieving all cards by customer. PayFabric will return masked card instead of the plain text. In this method call, `customer` is the unique name submitted when adding card.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/wallet/get/{customer}`
@@ -170,7 +170,7 @@ It's a common scenario that retrieving all cards by customer. PayFabric will ret
 * Sample Code: [`C#`](#) [`PHP`](#) [`Java`](#) [`Python`](#) [`jQuery`](#)
 * Response: An array of [Card](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
 
-#### [Retrieve All Gateway Account Profiles](#allgateways)
+#### [Retrieve All Gateway Account Profiles](#)
 This method call will return all gateway account profiles by PayFabric account.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/setupid`
@@ -181,7 +181,7 @@ This method call will return all gateway account profiles by PayFabric account.
 * Sample Code: [`C#`](#) [`PHP`](#) [`Java`](#) [`Python`](#) [`jQuery`](#)
 * Response: An array of [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
 
-#### [Retrieve a Gateway Account Profile By Id](#gateway)
+#### [Retrieve a Gateway Account Profile By Id](#)
 Gateway account profile is mandatory to successfully submit payment to gateway. These profiles are configured on PayFabric portal. Please go back to [Setup Gateway Account] for more information. Only the fields which are identifying a gateway account profile will be returned to developers. `id` is part of URL which is refering to the unique identifier of gateway account profile.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/setupid/{id}`
@@ -193,7 +193,7 @@ Gateway account profile is mandatory to successfully submit payment to gateway. 
 * Response: [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
 
 
-#### [Retrieve Shipping Addresses By Customer](#allshiptos)
+#### [Retrieve Shipping Addresses By Customer](#)
 In some cases, developers want to retrieve all shipping addresses of a specific customer. Thi api call will fit this scenario. `customer` is the unique name of customer.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/addresses/{customer}`
