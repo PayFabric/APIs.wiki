@@ -1,7 +1,7 @@
 # API Reference
 
 * In the following sections, we use the sandbox server address as an example. To go live, you must replace the ``https://sandbox.payfabric.com`` with ``https://www.payfabric.com``.
-* `Card` in this article is not only refering to credit card, but also ECheck.
+* `Card` in this article not only refers to Credit Card, but also ECheck.
 * [Authentication](#) is required by every method calls.
 
 #### [Create a new Transaction](#createtrx)
