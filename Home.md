@@ -21,6 +21,9 @@ To create and save a new payment transaction on PayFabric without submitting to 
 }
 ```
 
+#### Related Reading
+* [How to Submit Level 2/3 Fields](#)
+
 ### [Update a Transaction](#)
 Update an existing transaction before it's processed. Once a transaction is processed, only the "UserDefined" fields can be updated. 
 
@@ -65,6 +68,9 @@ You must make sure the transaction key you are going to process is previously cr
 	"TrxKey":"140500229001"
 }
 ```
+
+#### Related Reading
+* [Exception Messages](#)
 
 ### [Process a Transaction by transaction object](#)
 Besides processing a payment transaction by several steps, PayFabric also offers an API call that can submit and process transaction within one internet round trip, as below.
