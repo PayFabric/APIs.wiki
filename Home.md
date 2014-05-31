@@ -168,7 +168,7 @@ In PayFabric, "Cancel Transaction" is submitting a VOID transaction to gateway. 
 ```
 
 ### [Refund a Customer](#)
-In PayFabric, Refunding a customer is nothing different to submit a CREDIT transaction onto payment gateway. The API call is identical with [Process a Transaction by Transaction Object](#https://github.com/PayFabric/APIs/wiki#process-a-transaction-by-transaction-object). The difference is how to build the transaction object. Below is the sample payload to submit a CREDIT transaction.
+In PayFabric, Refunding a customer is nothing different to submit a CREDIT transaction onto payment gateway. The API call is identical with [Process a Transaction by Transaction Object](https://github.com/PayFabric/APIs/wiki#process-a-transaction-by-transaction-object). The difference is how to build the transaction object. Below is the sample payload to submit a CREDIT transaction.
 
 ```c#
 // POST this JSON object to URI
