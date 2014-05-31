@@ -168,17 +168,6 @@ It's a common scenario that retrieving all cards by customer. PayFabric will ret
 * Sample Code: [`C#`](#) [`PHP`](#) [`Java`](#) [`Python`](#) [`jQuery`](#)
 * Response: An array of [Card](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
 
-#### [Retrieve a Gateway Account Profile](#gateway)
-Gateway account profile is mandatory to successfully submit payment to gateway. These profiles are configured on PayFabric portal. Please go back to [Setup Gateway Account] for more information. Only the fields which are identifying a gateway account profile will be returned to developers. `id` is part of URL which is refering to the unique identifier of gateway account profile.
-
-* Request URI: `https://sandbox.payfabric.com/rest/v1/api/setupid/{id}`
-* Request Method: `GET`
-* URL Parameters: N/A
-* Content-Type: `application/json`
-* Request Payload: N/A
-* Sample Code: [`C#`](#) [`PHP`](#) [`Java`](#) [`Python`](#) [`jQuery`](#)
-* Response: [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
-
 #### [Retrieve All Gateway Account Profiles](#allgateways)
 This method call will return all gateway account profiles by PayFabric account.
 
@@ -190,3 +179,36 @@ This method call will return all gateway account profiles by PayFabric account.
 * Sample Code: [`C#`](#) [`PHP`](#) [`Java`](#) [`Python`](#) [`jQuery`](#)
 * Response: An array of [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
 
+#### [Retrieve a Gateway Account Profile By Id](#gateway)
+Gateway account profile is mandatory to successfully submit payment to gateway. These profiles are configured on PayFabric portal. Please go back to [Setup Gateway Account] for more information. Only the fields which are identifying a gateway account profile will be returned to developers. `id` is part of URL which is refering to the unique identifier of gateway account profile.
+
+* Request URI: `https://sandbox.payfabric.com/rest/v1/api/setupid/{id}`
+* Request Method: `GET`
+* URL Parameters: N/A
+* Content-Type: `application/json`
+* Request Payload: N/A
+* Sample Code: [`C#`](#) [`PHP`](#) [`Java`](#) [`Python`](#) [`jQuery`](#)
+* Response: [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
+
+
+#### [Retrieve Shipping Addresses By Customer](#allshiptos)
+In some cases, developers want to retrieve all shipping addresses of a specific customer. Thi api call will fit this scenario. `customer` is the unique name of customer.
+
+* Request URI: `https://sandbox.payfabric.com/rest/v1/api/addresses/{customer}`
+* Request Method: `GET`
+* URL Parameters: N/A
+* Content-Type: `application/json`
+* Request Payload: N/A
+* Sample Code: [`C#`](#) [`PHP`](#) [`Java`](#) [`Python`](#) [`jQuery`](#)
+* Response: An array of [Address](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
+
+#### [Retrieve Shipping Address By Id](#shipto)
+Normally, this method call will be called after get all shipping addresses by a customer. So that developers will know the unique identifier and make this consequence call. 
+
+* Request URI: `https://sandbox.payfabric.com/rest/v1/api/address/{id}`
+* Request Method: `GET`
+* URL Parameters: N/A
+* Content-Type: `application/json`
+* Request Payload: N/A
+* Sample Code: [`C#`](#) [`PHP`](#) [`Java`](#) [`Python`](#) [`jQuery`](#)
+* Response: [Address](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
