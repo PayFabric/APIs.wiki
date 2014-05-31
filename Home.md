@@ -111,6 +111,104 @@ You can retrieve a transaction from the PayFabric server by providing the transa
 * Sample Code: [`C#`](#) [`PHP`](#) [`Java`](#) [`Python`](#) [`jQuery`](#)
 * Response: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#trx)
 
+### [Capture a Pre-Authorized Transaction](#)
+Pre-Authorized transaction is known as "Book" transaction. This method call is designed for the simple case to capture a pre-authorized transaction, that is, merchant will capture exactly the same amount as the original amount. If this is not your case, [Process a Transaction by Transaction Object] is a suitable solution for you.
+
+* Request URI: `https://sandbox.payfabric.com/rest/v1/api/reference/{trx_key}?trxtype=Ship`
+* Request Method: `GET`
+* URL Parameters: N/A
+* Content-Type: `application/json`
+* Request Payload: N/A
+* Sample Code: [`C#`](#) [`PHP`](#) [`Java`](#) [`Python`](#) [`jQuery`](#)
+
+```c#
+// Sample response - a transaction response object
+{
+	"AVSAddressResponse":"Y",
+	"AVSZipResponse":"Y",
+	"AuthCode":"010010",
+	"CVV2Response":"Y",
+	"IAVSAddressResponse":"Y",
+	"Message":"APPROVED",
+	"OriginationID":"987220999",
+	"RespTrxTag":"",
+	"ResultCode":"0",
+	"Status":"Approved",
+	"TrxDate":"",
+	"TrxKey":"140500229002"
+}
+```
+
+### [Cancel a Transaction](#)
+In PayFabric, "Cancel Transaction" is submitting a VOID transaction to gateway. An original transaction is able to be cancelled only if it is not "Settled" between Banks. The settlement time is determined by payment gateway. So that your VOID transaction may be denied due to this reason. In this case, you will look into the section of [Refund a Customer](#).
+
+* Request URI: `https://sandbox.payfabric.com/rest/v1/api/reference/{trx_key}?trxtype=VOID`
+* Request Method: `GET`
+* URL Parameters: N/A
+* Content-Type: `application/json`
+* Request Payload: N/A
+* Sample Code: [`C#`](#) [`PHP`](#) [`Java`](#) [`Python`](#) [`jQuery`](#)
+
+```c#
+// Sample response - a transaction response object
+{
+	"AVSAddressResponse":"Y",
+	"AVSZipResponse":"Y",
+	"AuthCode":"010010",
+	"CVV2Response":"Y",
+	"IAVSAddressResponse":"Y",
+	"Message":"APPROVED",
+	"OriginationID":"987220999",
+	"RespTrxTag":"",
+	"ResultCode":"0",
+	"Status":"Approved",
+	"TrxDate":"",
+	"TrxKey":"140500229002"
+}
+```
+
+### [Refund a Customer](#)
+In PayFabric, Refunding a customer is nothing different to submit a CREDIT transaction onto payment gateway. The API call is identical with [Process a Transaction by Transaction Object](#). The difference is how to build the transaction object. Below is the sample payload to submit a CREDIT transaction.
+
+```c#
+// POST this JSON object to URI
+{
+  "Customer": "ARRONFIT0003",
+  "Amount": "10.05",
+  "Currency": "USD",
+  "Type": "Credit",
+  "SetupId": "PayPal",
+  "Card": {
+    "Account": "4111111111111111",
+    "Tender": "CreditCard",
+    "ExpDate": "0123",
+    "CardHolder": {
+      "FirstName": "Kirthi",
+      "LastName": "Bu"
+    }
+  }
+}
+```
+
+And below is the sample response for this CREDIT transaction.
+
+```c#
+{
+    "AVSAddressResponse": null,
+    "AVSZipResponse": null,
+    "AuthCode": null,
+    "CVV2Response": null,
+    "IAVSAddressResponse": null,
+    "Message": "Approved",
+    "OriginationID": "A70E6C184BA5",
+    "RespTrxTag": null,
+    "ResultCode": "0",
+    "Status": "Approved",
+    "TrxDate": "5\/31\/2014 3:17:27 PM",
+    "TrxKey": "140531067716"
+}
+```
+
 ### [Add a Card Into Wallet](#)
 To reduce the effort of PCI compliance audit, merchants can store customer credit card into PayFabric by this API call. For more secure way, please read [Integration with Hosted Wallet Page](#).
 
