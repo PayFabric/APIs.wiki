@@ -37,16 +37,3 @@ The 4 fields above the section "Gateway Fields" are required by PayFabric system
 
 By picking up one connector, "Gateway Fields" section is displayed right away, which merchant will populate the neccessary fields. The details for the gateway fields are beyond the scope of this page, however you can drill down to them in [Gateway Fields Guide](#).
 
-# Extended Configurations
-PayFabric offers addtional services depending on your business scenarios. For example, if your organization is going to send receipt to end customer once a payment is successful or failed, you will configure the recept template:
-* [Define Payment Receipt Template](#receipttemplate)
-
-Another example is some organizations may want to integrate their application with PayFabric **Hosted Payment Page** to achieve PCI-DSS certification easily. In case of this, you have additional steps to deal with:
-* [Define Themes](#definetheme)
-* [Apply a Theme To a Device](#applytheme)
-
-There're more complicated cases which level 2&3 fields invovled. You might know some gateways or bank processors offer lower transaction fee if merchants submit level 2 and level 3 fields, however your transactons may be downgraded because some fields are missing. PayFabric is able to help you out by this feature:
-* [Configure L2/3 Fields Default](#)
-
-## Payment Receipt Template
-PayFabric is able to send payment receipt by email directly to end customers. This is not a required configuration, however mearchants can start this service at any time. 
