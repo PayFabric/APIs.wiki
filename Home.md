@@ -204,7 +204,7 @@ In some cases, developers want to retrieve all shipping addresses of a specific 
 * Sample Code: [`C#`](#) [`PHP`](#) [`Java`](#) [`Python`](#) [`jQuery`](#)
 * Response: An array of [Address](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
 
-#### [Retrieve Shipping Address By Id](#shipto)
+#### [Retrieve Shipping Address By Id](#)
 Normally, this method call will be called after get all shipping addresses by a customer. So that developers will know the unique identifier and make this consequence call. 
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/address/{id}`
