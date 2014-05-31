@@ -140,7 +140,7 @@ Pre-Authorized transaction is known as "Book" transaction. This method call is d
 ```
 
 ### [Cancel a Transaction](#)
-In PayFabric, "Cancel Transaction" is submitting a VOID transaction to gateway. An original transaction is able to be cancelled only if it is not "Settled" between Banks. The settlement time is determined by payment gateway. So that your VOID transaction may be denied due to this reason. In this case, you will look into the section of [Refund a Customer](#).
+In PayFabric, "Cancel Transaction" is submitting a VOID transaction to gateway. An original transaction is able to be cancelled only if it is not "Settled" between Banks. The settlement time is determined by payment gateway. So that your VOID transaction may be denied due to this reason. In this case, you will look into the section of [Refund a Customer](https://github.com/PayFabric/APIs/wiki#refund-a-customer).
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/reference/{trx_key}?trxtype=VOID`
 * Request Method: `GET`
