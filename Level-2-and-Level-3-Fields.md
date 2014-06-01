@@ -8,12 +8,18 @@ Level 2 credit card processing refers to a more detailed transaction designed to
 ### What is Level 3 Processing
 Level 3 credit card processing requires the most detailed data, and the transactions are often made with government or corporate purchasing cards. Government agencies and businesses use purchasing cards for enhanced reporting and more control over employee purchases. The data fields required for Level 3 processing includes those from Level 2 transactions, in addition to a number of others such as item product codes, item descriptions and quantities, item tax rate, ship from postal code, freight amount, duty amount, destination postal code, destination country code, and more.
 
-# PayFabric Support L2/3
+# L2/3 Fields via PayFabric
 Developers can submit level 2 and level 3 fields during creating, updating or processing a transaction. More specificly speaking, developers will encoded L2/3 fields into the attribute `Document` of object [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction).
 ```c#
 // Sample JSON string for L2/3 fields
 {
-    
+    "Amount": "3225.00",
+    "Tender": "CreditCard",
+    "Type": "Sale",
+    "Customer": "ARRONFIT0005",
+   
+    ...
+
     "Document" : 
 	{
 		"Head":
