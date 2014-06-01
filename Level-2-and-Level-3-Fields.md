@@ -1,134 +1,92 @@
 # Summary
 
-This page will introduce the level 2/3 credit card processing support by PayFabric
+Business, corporate, and purchasing cards are used just like personal credit and debit cards. However, these cards carry higher interchange rates because they offer employers high value (and costly) features such as enhanced reporting and statements. Many merchants can qualify for lower commercial rates  by collecting the more in‑depth Level 2 and Level 3 data with each commercial card transaction.
 
-### What is Level 2 Processing
-Level 2 credit card processing refers to a more detailed transaction designed to support business-to-business (B2B) payment processing. Business or government clientele require business-specific payment methods, with the ability to monitor and control corporate and employee spending. Level 2 credit card processing simplifies the B2B transaction, improving customer service for your business clientele and providing them with more accurate transaction reports.
+Developers can encode level 2 and level 3 fields into `Document` attribute of JSON object [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction) to submit fields onto PayFabric. Below code section is the sample json text.
 
-### What is Level 3 Processing
-Level 3 credit card processing requires the most detailed data, and the transactions are often made with government or corporate purchasing cards. Government agencies and businesses use purchasing cards for enhanced reporting and more control over employee purchases. The data fields required for Level 3 processing includes those from Level 2 transactions, in addition to a number of others such as item product codes, item descriptions and quantities, item tax rate, ship from postal code, freight amount, duty amount, destination postal code, destination country code, and more.
-
-# L2/3 Fields via PayFabric
-Developers can submit level 2 and level 3 fields during creating, updating or processing a transaction. More specificly speaking, developers will encode L2/3 fields into the attribute `Document` of object [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction).
 ```c#
 // Sample JSON string for L2/3 fields
 {
-    "Amount": "3225.00",
-    "Tender": "CreditCard",
-    "Type": "Sale",
-    "Customer": "ARRONFIT0005",
-   
-    ...
+  "Amount": "3225.00",
+  "Tender": "CreditCard",
+  "Type": "Sale",
+  "Customer": "ARRONFIT0005",
 
-    "Document" : 
-	{
-		"Head":
-		{
-			"CompanyName": "Adventure Work Ltd",
-			"Comment1":"Urgent",
-			"Comment2":"",
-			"Comment3":"",
-			"Desc":"24x Bike",
-			"DiscountAmount":"0",
-			"DutyAmount":"0",
-			"FreightAmount":"0",
-			"InvoiceNumber":"INV14-98870",
-			"LocalTaxAmount":"0",
-			"NationalTaxAmount":"0",
-			"OrderDate":"01/01/2014",
-			"PONumber":"PUR14-009872",
-			"ShipFromZip":"92806",
-			"ShipToCountry":"US",
-			"ShipToFirstName":"JIM",
-			"ShipToLastName":"MA",
-			"TaxAmount":"0",
-			"TaxExempt":"1",
-			"TaxRate":"0",
-			"VATRegistrationNumber":"67998AEED9093",    
-			"VATTaxRate":"0",
-			"VATTaxAmount":"0",
-			"AlternateTaxAmount":"0",
-			"AlternateTaxID":"0",
-			"CustomerVATRegistarionNumber":"1233IIAEDDAA",
-			"MerchantDescriptor": "AW"
-		},
-		"Lines":
-		[
-			{
-				"ItemAmount": "1200.00",
-				"ItemCatalogNumber":"BK",
-				"ItemCommodityCode":"24X BIKE",
-				"ItemCost":"112.00",
-				"ItemCostCenterNumber":"A01987",
-				"ItemDesc":"Mountain Bicycle",
-				"ItemDiscount":"0",
-				"ItemFreightAmount":"0",
-				"ItemHandlingAmount":"0",
-				"ItemPickupCity":"ANAHEIM",
-				"ItemPickupCountry":"US",
-				"ItemPickupState":"CA",
-				"ItemPickupStreet":"2099 S State College Blvd",
-				"ItemPickupZip":"92806",
-				"ItemProdCode":"B872",
-				"ItemQuantity":"80",
-				"ItemTaxAmount":"0",
-				"ItemTaxRate": "0",
-				"ItemTaxType": "0",
-				"ItemTrackingNumber": "B872",
-				"ItemUNSPSCCode": "",
-				"ItemUOM": "SET",
-				"ItemUPC": ""
-			},
-    		{
-				"ItemAmount": "2025.00",
-				"ItemCatalogNumber":"BK",
-				"ItemCommodityCode":"24X BIKE",
-				"ItemCost":"112.00",
-				"ItemCostCenterNumber":"A01987",
-				"ItemDesc":"Mountain Bicycle",
-				"ItemDiscount":"0",
-				"ItemFreightAmount":"0",
-				"ItemHandlingAmount":"0",
-				"ItemPickupCity":"ANAHEIM",
-				"ItemPickupCountry":"US",
-				"ItemPickupState":"CA",
-				"ItemPickupStreet":"2099 S State College Blvd",
-				"ItemPickupZip":"92806",
-				"ItemProdCode":"B872",
-				"ItemQuantity":"80",
-				"ItemTaxAmount":"0",
-				"ItemTaxRate": "0",
-				"ItemTaxType": "0",
-				"ItemTrackingNumber": "B872",
-				"ItemUNSPSCCode": "",
-				"ItemUOM": "SET",
-				"ItemUPC": ""
-			}
-		]
-	}
+  ... ...
+
+  "Document": {
+    "Head": {
+      "InvoiceNumber": "INV14-98870",
+      "PONumber": "PUR14-009872",
+      "DiscountAmount": "200.00",
+      "DutyAmount": "0.00",
+      "FreightAmount": "24.00",
+      "HandlingAmount": "20.00",
+      "TaxExempt": "N",
+      "TaxAmount": "400.00",
+      "ShipFromZip": "92806",
+      "ShipToZip": "92806"
+    },
+    "Lines": [
+      {
+        "ItemCommodityCode": "24X BIKE",
+        "ItemProdCode": "B872",
+        "ItemUPC": "B872",
+        "ItemUOM": "SET",
+        "ItemDesc": "Mountain Bicycle",
+        "ItemAmount": "2000.00",
+        "ItemCost": "112.00",
+        "ItemDiscount": "100.00",
+        "ItemFreightAmount": "12.00",
+        "ItemHandlingAmount": "10.00",
+        "ItemQuantity": "10",
+      },
+      {
+        "ItemCommodityCode": "12X BIKE",
+        "ItemProdCode": "B0654",
+        "ItemUPC": "B0654",
+        "ItemUOM": "SET",
+        "ItemDesc": "City Bicycle",
+        "ItemAmount": "2000.00",
+        "ItemCost": "80.00",
+        "ItemDiscount": "100.00",
+        "ItemFreightAmount": "12.00",
+        "ItemHandlingAmount": "10.00",
+        "ItemQuantity": "20",
+      }
+    ]
+  }
 }
 ```
 
-The L2/3 fields required by each payment gateway are different. The below table lists the **L2** fields which are required. 
+There are a few rules for entering the level 2 and level 3 fields, as below
 
-| All Gateways    | Description       | 
-| ----------------|:------------------| 
-| InvoiceNumber   | Invoice number | 
-| PONumber        | Purchase order number |
-| TaxAmount       | Tax amount         |
-| AlternateTaxAmount | ?        |
-| AlternateTaxID     | ?        |
-| Desc               | Description for this transaction |
-| DiscountAmount     | |
-| DutyAmount         | 
-| FreightAmount      |
-| HandlingAmount     |
-| ShipToFirstName    |
-| ShipToLastName     |
-| ShipToMiddleName   |
-| TaxExempt          |
-| VATTaxAmount       |
-| VATRegistrationNumber |
-| VATTaxRate            |
+| Fileds             | How Data must be entered|
+| -------------------| :-----------------------|
+| InvoiceNumber      | Must not be all spaces or zero|
+| PONumber           | Must not be all spaces or zero|
+| TaxExempt          | "Y" or "N"               |
+| TaxAmount          | No comma and must be greater than zero once "TaxExempt" is "N". e.g. "4267.00"|
+| DiscountAmount     | No comma. Must be equal to the sum of all items' discount amount|
+| DutyAmount         | No comma. Must be equal to the sum of all items' duty amount       |
+| FreightAmount      | No comma.Must be equal to the sum of all items' freight amount |
+| HandlingAmount     | No comma. Must be equal to the sum of all items' handling amount|
+| ShipFromZip        | Must not be all spaces or zero|
+| ShipToZip          | Must not be all spaces or zero|
 
+Also, please submit below level 3 item fields.
+
+| Fileds             | How Data must be entered|
+| -------------------| :-----------------------|
+| ItemAmount         | Must not be all spaces or all zeros, and last two digits are implied decimal places  | 
+| ItemCommodityCode  | Must not be all spaces or all zeros. Refer to document to the right for your industry’s commodity code. | 
+| ItemProdCode       | Must not be all spaces or all zeros   | 
+| ItemCost           | Must not be all spaces or all zeros. The last four digits are implied decimal places|
+| ItemDesc           | Must not be all spaces |
+| ItemDiscount       | Must not be all zeros if a discount amount exists and last two digits are implied decimal places. Must be all zeros if discount amount does not exist|
+| ItemFreightAmount  | Must not be all zeros if a freight/shipping amount exists and last two digits are implied decimal places. Must be all zeros if freight/shipping amount does not exist |
+| ItemHandlingAmount | Must not be all zeros if a handling amount exists and last two digits are implied decimal places. Must be all zeros if handling amount does not exist|
+| ItemQuantity       | Must not be all spaces or all zeros. The last four digits are implied decimal places|
+| ItemUOM            | Must not be all spaces or all zeros|
+| ItemUPC            | Must not be all spaces or all zeros|
  
