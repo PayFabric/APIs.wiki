@@ -27,7 +27,10 @@ Developers can encode level 2 and level 3 fields into `Document` attribute of JS
       "TaxExempt": "N",
       "TaxAmount": "400.00",
       "ShipFromZip": "92806",
-      "ShipToZip": "92806"
+      "ShipToZip": "92806",
+      "OrderDate": "01/01/2014",
+      "VATTaxAmount": "",
+      "VATTaxRate": ""
     },
     "Lines": [
       {
@@ -75,6 +78,9 @@ There are a few rules for entering the level 2 and level 3 fields, as below
 | HandlingAmount     | No comma. Must be equal to the sum of all items' handling amount|
 | ShipFromZip        | Must not be all spaces or zero|
 | ShipToZip          | Must not be all spaces or zero|
+| OrderDate          | Must be datetime format|
+| VATTaxAmount       |
+| VATTaxRate         | 
 
 Also, please submit below level 3 item fields.
 
