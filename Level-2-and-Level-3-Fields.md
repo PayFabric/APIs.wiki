@@ -2,7 +2,7 @@
 
 Business, corporate, and purchasing cards are used just like personal credit and debit cards. However, these cards carry higher interchange rates because they offer employers high value (and costly) features such as enhanced reporting and statements. Many merchants can qualify for lower commercial rates  by collecting the more in‑depth Level 2 and Level 3 data with each commercial card transaction.
 
-# Programming Instructions
+# Programing Instructions
 
 Developers can encode level 2 and level 3 fields into `Document` attribute of JSON object [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction) to submit fields onto PayFabric. Below code section is the sample json text.
 
