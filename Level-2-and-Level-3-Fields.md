@@ -109,18 +109,26 @@ Developers can submit level 2 and level 3 fields during creating, updating or pr
 }
 ```
 
-The L2/3 fields required by each payment gateway are different. One of missions of PayFabris is to unify these fields to maximum simplify the coding effort of developers. The below table lists the common fields which are required by all gateways we support currently. In other word, once you will support level 2 or level 3 fields in your application, you have to encode following fields into `document` attribute.
+The L2/3 fields required by each payment gateway are different. The below table lists the **L2** fields which are required. 
 
-| All Gateways    | L2/3 | Description       | 
-| ----------------|:-----|:------------------| 
-| InvoiceNumber   | L2   | Invoice number | 
-| PONumber        | L2   | Purchase order number |
-| ShipFromZip     | L2   | Shipping address zip code|  
-| ShipToFirstName | L2   | Shipping to person |  
-| ShipToLastName  | L2   | Shipping to person |
-| TaxAmount       | L2   | Tax amount         |
-| ItemAmount      | L3   | Item amount        |
-| ItemCost        | L3   | Item cost          |
-| 
+| All Gateways    | Description       | 
+| ----------------|:------------------| 
+| InvoiceNumber   | Invoice number | 
+| PONumber        | Purchase order number |
+| TaxAmount       | Tax amount         |
+| AlternateTaxAmount | ?        |
+| AlternateTaxID     | ?        |
+| Desc               | Description for this transaction |
+| DiscountAmount     | |
+| DutyAmount         | 
+| FreightAmount      |
+| HandlingAmount     |
+| ShipToFirstName    |
+| ShipToLastName     |
+| ShipToMiddleName   |
+| TaxExempt          |
+| VATTaxAmount       |
+| VATRegistrationNumber |
+| VATTaxRate            |
 
  
