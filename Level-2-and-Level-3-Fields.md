@@ -9,7 +9,7 @@ Level 2 credit card processing refers to a more detailed transaction designed to
 Level 3 credit card processing requires the most detailed data, and the transactions are often made with government or corporate purchasing cards. Government agencies and businesses use purchasing cards for enhanced reporting and more control over employee purchases. The data fields required for Level 3 processing includes those from Level 2 transactions, in addition to a number of others such as item product codes, item descriptions and quantities, item tax rate, ship from postal code, freight amount, duty amount, destination postal code, destination country code, and more.
 
 # L2/3 Fields via PayFabric
-Developers can submit level 2 and level 3 fields during creating, updating or processing a transaction. More specificly speaking, developers will encoded L2/3 fields into the attribute `Document` of object [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction).
+Developers can submit level 2 and level 3 fields during creating, updating or processing a transaction. More specificly speaking, developers will encode L2/3 fields into the attribute `Document` of object [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction).
 ```c#
 // Sample JSON string for L2/3 fields
 {
@@ -108,3 +108,19 @@ Developers can submit level 2 and level 3 fields during creating, updating or pr
 	}
 }
 ```
+
+The L2/3 fields required by each payment gateway are different. One of missions of PayFabris is to unify these fields to maximum simplify the coding effort of developers. The below table lists the common fields which are required by all gateways we support currently. In other word, once you will support level 2 or level 3 fields in your application, you have to encode following fields into `document` attribute.
+
+| All Gateways    | L2/3 | Description       | 
+| ----------------|:-----|:------------------| 
+| InvoiceNumber   | L2   | Invoice number | 
+| PONumber        | L2   | Purchase order number |
+| ShipFromZip     | L2   | Shipping address zip code|  
+| ShipToFirstName | L2   | Shipping to person |  
+| ShipToLastName  | L2   | Shipping to person |
+| TaxAmount       | L2   | Tax amount         |
+| ItemAmount      | L3   | Item amount        |
+| ItemCost        | L3   | Item cost          |
+| 
+
+ 
