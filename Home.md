@@ -2,7 +2,7 @@
 
 * In the following sections, we use the sandbox server address as an example. To go live, you must replace the ``https://sandbox.payfabric.com`` with ``https://www.payfabric.com``.
 * `Card` in this article not only refers to Credit Card, but also ECheck.
-* [Authentication](#) is required by every method calls.
+* [Authentication](https://github.com/PayFabric/APIs#authentication) is required by every method calls.
 
 ### [Create a new Transaction](#)
 To create and save a new payment transaction on PayFabric without submitting to pament gateway. 
