@@ -22,7 +22,7 @@ To create and save a new payment transaction on PayFabric without submitting to 
 ```
 
 #### Related Reading
-* [How to Submit Level 2/3 Fields](#)
+* [How to Submit Level 2/3 Fields](https://github.com/PayFabric/APIs/wiki/Level-2-and-Level-3-Fields)
 
 ### [Update a Transaction](#)
 Update an existing transaction before it's processed. Once a transaction is processed, only the "UserDefined" fields can be updated. 
