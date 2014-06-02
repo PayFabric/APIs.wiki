@@ -88,7 +88,7 @@ STO stands for Simple Transaction Object. It's a lightweight JSON object includi
 | Type            | String | Transaction type. The possible values are "Sale","Book","Ship","Void","Credit", and so on.| 
 
 ##Document
-Document object represents invoice, order, or others entities which a payment paid against with. Many of gateways require merchants to submit transaction fields from a document. In this case, this object will be in use for this reason. It wraps "Header" fields, "Lines" fields, as well as "UserDefined" fields of a document. We have a page explaining the document fields, a.k.a, [Level 2&3 Fields]()
+Document object represents invoice, order, or others entities which a payment paid against with. Many of gateways require merchants to submit transaction fields from a document. In this case, this object will be in use for this reason. It wraps "Header" fields, "Lines" fields, as well as "UserDefined" fields of a document. We have a page explaining the document fields.
 
 | Attribute       | DataType| Definition
 | :-----------    |:---------| :---------| 
