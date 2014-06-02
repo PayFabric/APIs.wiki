@@ -214,7 +214,7 @@ To reduce the effort of PCI compliance audit, merchants can store customer credi
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: [Card](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
-* Sample Code: [`C#`](#) 
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Wallet/Add.cs) 
 
 ```c#
 // Sample response
@@ -234,7 +234,7 @@ Of course PayFabric also supports merchant update an existing card. However for 
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: [Card](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
-* Sample Code: [`C#`](#) 
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Wallet/Update.cs) 
 
 ```c#
 // Sample response
@@ -251,7 +251,7 @@ Removed card is not recovable.
 * URL Parameters: `id`
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](#)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Wallet/Remove.cs)
 
 ```c#
 // Sample response
@@ -268,7 +268,7 @@ It's a common scenario that retrieving all cards by customer. PayFabric will ret
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](#) 
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Wallet/Retrieve.cs) 
 * Response: An array of [Card](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
 
 ### Retrieve All Gateway Account Profiles
@@ -279,8 +279,8 @@ This method call will return all gateway account profiles by PayFabric account.
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](#) 
-* Response: An array of [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/GatewayAccount/RetrieveAll.cs) 
+* Response: An array of [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#gateway-account)
 
 ### Retrieve a Gateway Account Profile By Id
 Gateway account profile is mandatory to successfully submit payment to gateway. These profiles are configured on PayFabric portal. Please go back to [Setup Gateway Account] for more information. Only the fields which are identifying a gateway account profile will be returned to developers. `id` is part of URL which is refering to the unique identifier of gateway account profile.
@@ -290,8 +290,8 @@ Gateway account profile is mandatory to successfully submit payment to gateway. 
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](#)
-* Response: [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/GatewayAccount/Retrieve.cs)
+* Response: [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#gateway-account)
 
 
 ### Retrieve Shipping Addresses By Customer
@@ -302,8 +302,8 @@ In some cases, developers want to retrieve all shipping addresses of a specific 
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](#) 
-* Response: An array of [Address](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/ShippingAddress/RetrieveByCustomer.cs) 
+* Response: An array of [Address](https://github.com/PayFabric/APIs/wiki/API-Objects#address)
 
 ### Retrieve Shipping Address By Id
 Normally, this method call will be called after get all shipping addresses by a customer. So that developers will know the unique identifier and make this consequence call. 
@@ -313,5 +313,5 @@ Normally, this method call will be called after get all shipping addresses by a 
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](#) 
-* Response: [Address](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/ShippingAddress/Retrieve.cs) 
+* Response: [Address](https://github.com/PayFabric/APIs/wiki/API-Objects#address)
