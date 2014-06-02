@@ -18,11 +18,6 @@ Address object represents the shipping or billing address. This object may be in
 | Phone      | String | Phone number |
 | ModifiedOn | Date   | Modified date of this record|
 
-
-####Related Sections
-* [Retrieve shipping addresses by customer]()
-* [Retrieve a shipping address by id]()
-
 ##CardHolder
 CardHolder object represents the person who owns a card. This object is always included as a child object of Card. Please notes "DriverLicense" and "SSN" will be encrypted and won't expose outside PayFabric.
 
