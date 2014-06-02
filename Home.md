@@ -11,8 +11,8 @@ To create and save a new payment transaction on PayFabric without submitting to 
 * Request Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
-* Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#trx)
-* Sample Code: [`C#`](#)
+* Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Transaction/Create.cs)
 
 ```c#
 // Sample response
@@ -31,8 +31,8 @@ Update an existing transaction before it's processed. Once a transaction is proc
 * Request Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
-* Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#trx)
-* Sample Code: [`C#`](#) 
+* Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Transaction/Update.cs) 
 
 ```c#
 // Sample response
@@ -49,7 +49,7 @@ You must make sure the transaction key you are going to process is previously cr
 * URL Parameters: `trx_key`
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](#) 
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Transaction/Process.cs) 
 
 ```c#
 // Sample response - a transaction response object
@@ -76,8 +76,8 @@ Besides processing a payment transaction by several steps, PayFabric also offers
 * Request Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
-* Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#trx)
-* Sample Code: [`C#`](#) 
+* Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Transaction/Process.cs) 
 
 ```c#
 // Sample response - a transaction response object
@@ -105,8 +105,8 @@ You can retrieve a transaction from the PayFabric server by providing the transa
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](#) 
-* Response: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#trx)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Transaction/Retrieve.cs) 
+* Response: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction)
 
 ### Capture a Pre-Authorized Transaction
 Pre-Authorized transaction is known as "Book" transaction. This method call is designed for the simple case to capture a pre-authorized transaction, that is, merchant will capture exactly the same amount as the original amount. If this is not your case, [Process a Transaction by Transaction Object] is a suitable solution for you.
@@ -116,7 +116,7 @@ Pre-Authorized transaction is known as "Book" transaction. This method call is d
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](#) 
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Transaction/Capture.cs) 
 
 ```c#
 // Sample response - a transaction response object
@@ -144,7 +144,7 @@ In PayFabric, "Cancel Transaction" is submitting a VOID transaction to gateway. 
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](#) 
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Transaction/Cancel.cs) 
 
 ```c#
 // Sample response - a transaction response object
