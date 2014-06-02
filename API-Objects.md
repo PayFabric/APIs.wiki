@@ -47,7 +47,7 @@ Card object represents a **CreditCard** , **ECheck** in customer wallet.
 | CardName        | String | Visa, MasterCard, and so on. CreditCard Only| 
 | IsDefaultCard   | Boolean | Indicate whether this is a default card for a customer. Default is false|  
 | IsLocked        | Boolean | Indicate whether this card is locked. Default is false.|  
-| IsSaveCard      | Boolean | Indicate whether to store this card into wallet. Valid only if card object is included as child attribute as [Creating a new transaction]()|  
+| IsSaveCard      | Boolean | Indicate whether to store this card into wallet. Valid only if card object is included as child attribute as Creating a new transaction|  
 | ModifiedOn      | Date | Modified date of this record|  
 | CardHolder*      | [Object](https://github.com/PayFabric/APIs/wiki/API-Objects#cardholder) | Card holder object|  
 | Billto          | [Object](https://github.com/PayFabric/APIs/wiki/API-Objects#address) | Address object. The required rule of address object will apply once if it is not NULL.| 
