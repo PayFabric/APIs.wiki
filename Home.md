@@ -207,7 +207,7 @@ And below is the sample response for this CREDIT transaction.
 ```
 
 ### Add a Card Into Wallet
-To reduce the effort of PCI compliance audit, merchants can store customer credit card into PayFabric by this API call. For more secure way, please read [Integration with Hosted Wallet Page](#).
+To reduce the effort of PCI compliance audit, merchants can store customer credit card into PayFabric by this API call.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/wallet/create`
 * Request Method: `POST`
