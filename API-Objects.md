@@ -49,8 +49,8 @@ Card object represents a **CreditCard** , **ECheck ** in customer wallet.
 | IsLocked        | Boolean | Indicate whether this card is locked. Default is false.|  
 | IsSaveCard      | Boolean | Indicate whether to store this card into wallet. Valid only if card object is included as child attribute as [Creating a new transaction]()|  
 | ModifiedOn      | Date | Modified date of this record|  
-| CardHolder*      | Object | Card holder object|  
-| Billto          | Object | Address object. The required rule of address object will apply once if it is not NULL.| 
+| CardHolder*      | [Object](https://github.com/PayFabric/APIs/wiki/API-Objects#cardholder) | Card holder object|  
+| Billto          | [Object](https://github.com/PayFabric/APIs/wiki/API-Objects#address) | Address object. The required rule of address object will apply once if it is not NULL.| 
 | Identifier      | String | Left to developers to identify this card|  
 | UserDefined1    | String | User Defined field 1 |  
 | UserDefined2    | String | User Defined field 2 |  
@@ -97,13 +97,8 @@ Document object represents invoice, order, or others entities which a payment pa
 | Columns         | Array | An array of key-value pairs. The key-value pairs represent the level 3 fields to submit to the gateway.|
 | UserDefined     | String | Up to 50 key value pairs can be stored in this object.| 
 
-To better understand this object, please read our sample JSON text for level 2&3 fields.
-* [FirstData]()
-* [FirstData GGe4]()
-* [PayflowPro]()
-* [USAePay]()
-* [Authorize.Net]()
-
+### Related Reading
+* [Level 2 and Level 3 Fields](https://github.com/PayFabric/APIs/wiki/Level-2-and-Level-3-Fields)
 
 ##Transaction
 Transaction object is probably the most important part among all objects. It represents a payment transaction that will submit from 3rd party applications and pass through PayFabric.
@@ -114,25 +109,25 @@ Transaction object is probably the most important part among all objects. It rep
 | Amount*         | Float| Transaction amount |
 | Customer*       | String | Customer name|  
 | Currency*       | String | Currency code, such as "USD"|  
-| [Card](#card)*  | Object | Card info. If using existing card, just need set the ID fields, otherwise, developer has to submit all fields|  
+| Card*  | [Object](https://github.com/PayFabric/APIs/wiki/API-Objects#card) | Card info. If using existing card, just need set the ID fields, otherwise, developer has to submit all fields|  
 | SetupId*        | String | Gateway account profile name. This name is configurable on PayFabric Portal.|  
 | Tender*         | String | Tender type. Such as "CreditCard", "ECheck"|  
 | Type*           | String | Transaction type. The possible values are "Sale","Book","Ship","Void","Credit", and so on. |  
-| BatchNumber     | String | Batch number name. You may want to understand more about [Batch Processing]().|  
+| BatchNumber     | String | Batch number name. You may want to understand more about Batch Processing.|  
 | ModifiedOn      | Date| Date time that this transaction was last modified|  
-| [Shipto](#address)   | Object| Shipping address|  
+| Shipto   | [Object](https://github.com/PayFabric/APIs/wiki/API-Objects#address)| Shipping address|  
 | ReqAuthCode          | String | Required for "Force" transactions |
 | ReqOriginid          | String | Required for "Void", "Ship" transactions |
 | ReqTrxTag            | String | Required by FirstData for "Void", "Ship" transactions|
-| [TrxResponse](#transactionresponse) | Object | Transaction response from gateway|
-| [Document](#document)| Object | Level 2&3 transaction fields, as well as User Defined |
-| [ReferenceTrxs](#sto)| Array  | Array of a Simple Transaction Object which represents the original transactions. Value is Set if this transaction is a ref transaction.|
+| TrxResponse | [Object](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction-response) | Transaction response from gateway|
+| Document | [Object](https://github.com/PayFabric/APIs/wiki/API-Objects#document) | Level 2&3 transaction fields, as well as User Defined |
+| ReferenceTrxs        | Array  | Array of a [Simple Transaction Object](https://github.com/PayFabric/APIs/wiki/API-Objects#sto) which represents the original transactions. Value is Set if this transaction is a ref transaction.|
 | TrxUserDefine1       | String | User Defined field 1 |
 | TrxUserDefine2       | String | User Defined field 2 |
 | TrxUserDefine3       | String | User Defined field 3 |
 | TrxUserDefine4       | String | User Defined field 4 |
 
-> The Require fields above only applies the API of [Process a Transaction]() which will submit transaction fields to gateway, however, if developers are just saving transactions on PayFabric without processing via API [Create a Transaction](), these field requirements won't apply.
+> The Require fields above only applies the API of Process a Transaction which will submit transaction fields to gateway, however, if developers are just saving transactions on PayFabric without processing via API Create a Transaction, these field requirements won't apply.
 
 ##Gateway Account
 Gateway account stands for gateway account profile, which is created on PayFabric portal by merchant. One profile will point one merchant account for a specific tender type. You can go to [Setup Gateway Account](https://github.com/PayFabric/Portal/wiki#setup-gateway-account) for more details.
