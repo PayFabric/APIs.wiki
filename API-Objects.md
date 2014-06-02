@@ -1,7 +1,7 @@
 # API JSON Objects
 PayFabric API wraps payload into JSON object for HTTP request and response. Below lists these objects and their attributes. Please notes that fields will have a suffix "*", if they are required by PayFabric when posted to create a new record.
 
-##[Address](#address)
+## Address
 Address object represents the shipping or billing address. This object may be included as a child attribute of other objects.
 
 | Attribute  | Data Type| Definition|
@@ -23,7 +23,7 @@ Address object represents the shipping or billing address. This object may be in
 * [Retrieve shipping addresses by customer]()
 * [Retrieve a shipping address by id]()
 
-##[CardHolder](#cardholder)
+##CardHolder
 CardHolder object represents the person who owns a card. This object is always included as a child object of Card. Please notes "DriverLicense" and "SSN" will be encrypted and won't expose outside PayFabric.
 
 | Attribute  | Data Type| Definition
@@ -34,7 +34,7 @@ CardHolder object represents the person who owns a card. This object is always i
 | MiddleName      | String | Middle name|  
 | SSN             | String | Social security number|  
 
-##[Card](#card)
+##Card
 Card object represents a **CreditCard** , **ECheck ** in customer wallet. 
 
 | Attribute  | DataType  | Definition
@@ -62,7 +62,7 @@ Card object represents a **CreditCard** , **ECheck ** in customer wallet.
 | UserDefined3    | String | User Defined field 3 |  
 | UserDefined4    | String | User Defined field 4 |  
 
-##[Transaction Response](#transactionresponse)
+##Transaction Response
 3rd party applications submit payment transaction to and get response from PayFabric. The response string is encoded into JSON object. Most of the data fields below come from gateway.
 
 
@@ -81,7 +81,7 @@ Card object represents a **CreditCard** , **ECheck ** in customer wallet.
 | AVSAddressResponse   | String | Verification status code of billing address which comes from gateway|  
 | IAVSAddressResponse  | String | Bank will ignore address verification if the billing address is an international address. This field comes from gateway to indicate whether it is international|  
 
-##[STO](#sto)
+##STO
 STO stands for Simple Transaction Object. It's a lightweight JSON object including key fields to find a transaction object. The purpose of this object is to reduce the size of data stream. Below is the definition for this object.
 
 | Attribute       | DataType| Definition
@@ -92,7 +92,7 @@ STO stands for Simple Transaction Object. It's a lightweight JSON object includi
 | TrxDate         | String | Transaction date|  
 | Type            | String | Transaction type. The possible values are "Sale","Book","Ship","Void","Credit", and so on.| 
 
-##[Document](#document)
+##Document
 Document object represents invoice, order, or others entities which a payment paid against with. Many of gateways require merchants to submit transaction fields from a document. In this case, this object will be in use for this reason. It wraps "Header" fields, "Lines" fields, as well as "UserDefined" fields of a document. We have a page explaining the document fields, a.k.a, [Level 2&3 Fields]()
 
 | Attribute       | DataType| Definition
@@ -110,7 +110,7 @@ To better understand this object, please read our sample JSON text for level 2&3
 * [Authorize.Net]()
 
 
-##[Transaction](#trx)
+##Transaction
 Transaction object is probably the most important part among all objects. It represents a payment transaction that will submit from 3rd party applications and pass through PayFabric.
 
 | Attribute  | DataType| Definition
