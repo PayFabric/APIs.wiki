@@ -139,4 +139,14 @@ Transaction object is probably the most important part among all objects. It rep
 
 > The Require fields above only applies the API of [Process a Transaction]() which will submit transaction fields to gateway, however, if developers are just saving transactions on PayFabric without processing via API [Create a Transaction](), these field requirements won't apply.
 
- 
+##Gateway Account
+Gateway account stands for gateway account profile, which is created on PayFabric portal by merchant. One profile will point one merchant account for a specific tender type. You can go to [Setup Gateway Account](https://github.com/PayFabric/Portal/wiki#setup-gateway-account) for more details.
+
+| Attribute       | DataType| Definition
+| :-----------    |:---------| :---------| 
+| ID              | GUID   | Unique identifier for this record  | 
+| Name            | String | Gateway account profile name |  
+| Connector       | String | PayFabric gateway connector name|  
+| Processor       | String | Bank processor name| 
+| CardClass       | String | "Credit" or "ECheck"  | 
+| Fields          | Array  | An array of key value pair for the gateway fields|
