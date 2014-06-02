@@ -30,7 +30,7 @@ CardHolder object represents the person who owns a card. This object is always i
 | SSN             | String | Social security number|  
 
 ##Card
-Card object represents a **CreditCard** , **ECheck ** in customer wallet. 
+Card object represents a **CreditCard** , **ECheck** in customer wallet. 
 
 | Attribute  | DataType  | Definition
 | :-----------------|:-------------| :---------| 
