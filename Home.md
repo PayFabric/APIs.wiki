@@ -1,14 +1,20 @@
 # API Reference
+* In the request examples of this document, we use the base URI of the PayFabric sandbox server (``https://sandox.payfabric.com``). In production, you must replace this with the base URI of the PayFabric production server (``https://www.payfabric.com``).
+* In this document `Card` can mean a credit card or an [eCheck](http://www.echeck.org/overview/what.html).
+* Every PayFabric API method requires [authentication](https://github.com/PayFabric/APIs#authentication).
 
-* In the following sections, we use the sandbox server address as an example. To go live, you must replace the ``https://sandbox.payfabric.com`` with ``https://www.payfabric.com``.
-* `Card` in this article not only refers to Credit Card, but also ECheck.
-* [Authentication](https://github.com/PayFabric/APIs#authentication) is required by every method calls.
+## Transactions
+This section documents PayFabric’s resources related to payment transactions.
 
-### Create a new Transaction
-To create and save a new payment transaction on PayFabric without submitting to pament gateway. 
+### Create a Transaction
+Creates a new payment transaction on PayFabric. 
+
+This resource does not submit the transaction to the Payment Gateway. See [Submit Transaction to Payment Gateway by Transaction Key](#submit-transaction-to-payment-gateway-by-transaction-key) to learn how to submit a transaction to a process gateway after creating a transaction. 
+
+If you would prefer to create and submit the transaction in a single request see [Create and Submit a Transaction By Transaction Object](#create-and-submit-a-transaction-by-transaction-object).
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/transaction/create`
-* Request Method: `POST`
+* HTTP Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction)
@@ -25,10 +31,12 @@ To create and save a new payment transaction on PayFabric without submitting to 
 * [How to Submit Level 2/3 Fields](https://github.com/PayFabric/APIs/wiki/Level-2-and-Level-3-Fields)
 
 ### Update a Transaction
-Update an existing transaction before it's processed. Once a transaction is processed, only the "UserDefined" fields can be updated. 
+Updates an existing transaction. 
+
+If the transaction has not been submitted to a payment gateway, then all fields can be updated. If the transaction has already been submitted, only the “UserDefined” fields can be updated.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/transaction/update`
-* Request Method: `POST`
+* HTTP Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction)
@@ -42,10 +50,12 @@ Update an existing transaction before it's processed. Once a transaction is proc
 ```
 
 ### Process a Transaction by Transaction Key
-You must make sure the transaction key you are going to process is previously created and saved on PayFabric, as well as all required fields have been set already.  
+Submits a transaction to a payment gateway. 
+
+You must create the transaction (see [Create a Transaction](#create-a-transaction)) on the PayFabric server and set all required fields before attempting to submit the transaction to a payment gateway.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/transaction/process/{trx_key}`
-* Request Method: `GET`
+* HTTP Method: `GET`
 * URL Parameters: `trx_key`
 * Content-Type: `application/json`
 * Request Payload: N/A
@@ -69,11 +79,13 @@ You must make sure the transaction key you are going to process is previously cr
 }
 ```
 
-### Process a Transaction by Transaction Object
-Besides processing a payment transaction by several steps, PayFabric also offers an API call that can submit and process transaction within one internet round trip, as below.
+### Process and Submit a Transaction by Transaction Object
+Creates a transaction and submits the transaction to the payment gateway.
+
+Use this resource if you want to create and submit a transaction to a payment gateway in a single request.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/transaction/process`
-* Request Method: `POST`
+* HTTP Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction)
@@ -98,10 +110,12 @@ Besides processing a payment transaction by several steps, PayFabric also offers
 ```
 
 ### Retrieve a Transaction
-You can retrieve a transaction from the PayFabric server by providing the transaction key.In the retrieved transaction details, you will receive the credit card or account number in a masked format. Even if the Transaction object includes the Card object, PayFabric does not return the credit card or account number in a plain text format.
+Retrieves a transaction from the PayFabric server. To retrieve a transaction you must have the transaction key. The transaction key is generated by the PayFabric server (see [Create a Transaction](#create-a-transaction)).
+
+Credit card and account numbers are returned in a masked format. PayFabric never returns credit card or account numbers in plaintext format.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/transaction/{trx_key}`
-* Request Method: `GET`
+* HTTP Method: `GET`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
@@ -112,7 +126,7 @@ You can retrieve a transaction from the PayFabric server by providing the transa
 Pre-Authorized transaction is known as "Book" transaction. This method call is designed for the simple case to capture a pre-authorized transaction, that is, merchant will capture exactly the same amount as the original amount. If this is not your case, [Process a Transaction by Transaction Object] is a suitable solution for you.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/reference/{trx_key}?trxtype=Ship`
-* Request Method: `GET`
+* HTTP Method: `GET`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
@@ -137,10 +151,12 @@ Pre-Authorized transaction is known as "Book" transaction. This method call is d
 ```
 
 ### Cancel a Transaction
+Submits a request to a payment gateway to cancel a transaction.
+
 In PayFabric, "Cancel Transaction" is submitting a VOID transaction to gateway. An original transaction is able to be cancelled only if it is not "Settled" between Banks. The settlement time is determined by payment gateway. So that your VOID transaction may be denied due to this reason. In this case, you will look into the section of [Refund a Customer](https://github.com/PayFabric/APIs/wiki#refund-a-customer).
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/reference/{trx_key}?trxtype=VOID`
-* Request Method: `GET`
+* HTTP Method: `GET`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
@@ -165,6 +181,8 @@ In PayFabric, "Cancel Transaction" is submitting a VOID transaction to gateway. 
 ```
 
 ### Refund a Customer
+Refunds a customer for a previously processed transaction.
+
 In PayFabric, Refunding a customer is nothing different to submit a CREDIT transaction onto payment gateway. The API call is identical with [Process a Transaction by Transaction Object](https://github.com/PayFabric/APIs/wiki#process-a-transaction-by-transaction-object). The difference is how to build the transaction object. Below is the sample payload to submit a CREDIT transaction.
 
 ```c#
@@ -205,12 +223,15 @@ And below is the sample response for this CREDIT transaction.
     "TrxKey": "140531067716"
 }
 ```
+## Wallets
+This section documents PayFabric’s REST API resources related to wallets.
+### Add a Credit Card to Wallet
+Saves a customer credit card in the PayFabric server.
 
-### Add a Card Into Wallet
 To reduce the effort of PCI compliance audit, merchants can store customer credit card into PayFabric by this API call.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/wallet/create`
-* Request Method: `POST`
+* HTTP Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: [Card](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
@@ -227,10 +248,12 @@ To reduce the effort of PCI compliance audit, merchants can store customer credi
 ```
 
 ### Update an Existing Card
+Updates the information of an existing credit card record that you have stored in the PayFabric server. You must create the credit card record before you can use this method (see [Add a Credit Card to Wallet](#card)
+
 Of course PayFabric also supports merchant update an existing card. However for some reasons, card number is not able to be updated. If you must update card number, you have to delete the existing and create a new one.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/wallet/update`
-* Request Method: `POST`
+* HTTP Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: [Card](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
@@ -247,7 +270,7 @@ Of course PayFabric also supports merchant update an existing card. However for 
 Removed card is not recovable.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/wallet/delete/{id}`
-* Request Method: `GET`
+* HTTP Method: `GET`
 * URL Parameters: `id`
 * Content-Type: `application/json`
 * Request Payload: N/A
@@ -264,52 +287,55 @@ Removed card is not recovable.
 It's a common scenario that retrieving all cards by customer. PayFabric will return masked card instead of the plain text. In this method call, `customer` is the unique name submitted when adding card.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/wallet/get/{customer}`
-* Request Method: `GET`
+* HTTP Method: `GET`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Wallet/Retrieve.cs) 
 * Response: An array of [Card](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
 
+## Gateways
+This section documents PayFabric’s resources related to Payment Gateways.
 ### Retrieve All Gateway Account Profiles
 This method call will return all gateway account profiles by PayFabric account.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/setupid`
-* Request Method: `GET`
+* HTTP Method: `GET`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/GatewayAccount/RetrieveAll.cs) 
 * Response: An array of [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#gateway-account)
 
-### Retrieve a Gateway Account Profile By Id
+### Retrieve a Gateway Account Profile By ID
 Gateway account profile is mandatory to successfully submit payment to gateway. These profiles are configured on PayFabric portal. Please go back to [Setup Gateway Account] for more information. Only the fields which are identifying a gateway account profile will be returned to developers. `id` is part of URL which is refering to the unique identifier of gateway account profile.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/setupid/{id}`
-* Request Method: `GET`
+* HTTP Method: `GET`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/GatewayAccount/Retrieve.cs)
 * Response: [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#gateway-account)
 
-
+## Customers
+This section documents PayFabric’s resources related to Customers.
 ### Retrieve Shipping Addresses By Customer
 In some cases, developers want to retrieve all shipping addresses of a specific customer. Thi api call will fit this scenario. `customer` is the unique name of customer.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/addresses/{customer}`
-* Request Method: `GET`
+* HTTP Method: `GET`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/ShippingAddress/RetrieveByCustomer.cs) 
 * Response: An array of [Address](https://github.com/PayFabric/APIs/wiki/API-Objects#address)
 
-### Retrieve Shipping Address By Id
+### Retrieve Shipping Address By ID
 Normally, this method call will be called after get all shipping addresses by a customer. So that developers will know the unique identifier and make this consequence call. 
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/address/{id}`
-* Request Method: `GET`
+* HTTP Method: `GET`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
