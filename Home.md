@@ -286,9 +286,9 @@ Removed card is not recovable.
 ### Retrieve Cards By Customer
 It's a common scenario that retrieving all cards by customer. PayFabric will return masked card instead of the plain text. In this method call, `customer` is the unique name submitted when adding card.
 
-* Request URI: `https://sandbox.payfabric.com/rest/v1/api/wallet/get/{customer}`
+* Request URI: `https://sandbox.payfabric.com/rest/v1/api/wallet/get/{customer}?tender={TENDER_TYPE}`
 * HTTP Method: `GET`
-* URL Parameters: N/A
+* URL Parameters: 'tender'. (CreditCard|ECheck)
 * Content-Type: `application/json`
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Wallet/Retrieve.cs) 
