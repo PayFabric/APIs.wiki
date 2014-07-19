@@ -288,7 +288,7 @@ It's a common scenario that retrieving all cards by customer. PayFabric will ret
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/wallet/get/{customer}?tender={TENDER_TYPE}`
 * HTTP Method: `GET`
-* URL Parameters: 'tender'. (CreditCard|ECheck)
+* URL Parameters: `tender`(CreditCard|ECheck)
 * Content-Type: `application/json`
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Wallet/Retrieve.cs) 
