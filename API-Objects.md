@@ -37,7 +37,7 @@ Card object represents a **CreditCard** , **ECheck** in customer wallet.
 | ID              | Guid | Unique identifier for this record  | 
 | Tender*          | Options | Tender type. Options are CreditCard, ECheck |
 | Customer*        | String | Customer name|  
-| Account*         | String | CreditCard number, or eCheck/ACH account. Plain text is required for create operation, however it returns masked number when you retrieve it back. |  
+| Account*         | String | CreditCard number, or eCheck/ACH account. Plain text is required for create operation, however it returns masked number when you retrieve it back. **When updating a card omit this field. ** |  
 | ExpDate*         | String | CreditCard expiration date with format "MMyy". CreditCard Only.|  
 | CVC             | String | CVC code. CreditCard Only |  
 | StartDate       | Date   | Start date of a credit card. CreditCard Only|  
