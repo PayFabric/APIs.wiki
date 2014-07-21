@@ -250,6 +250,8 @@ To reduce the effort of PCI compliance audit, merchants can store customer credi
 ### Update an Existing Card
 Updates the information of an existing credit card record that you have stored in the PayFabric server. You must create the credit card record before you can use this method (see [Add a Credit Card to Wallet](#card)
 
+To update a credit card, you create a `Card` object and enter your changes into the object. You then send this object to PayFabric in the body of your HTTP request. PayFabric will read the object and update all of the fields that do not match its database record for the card. **When you construct your `Card` object, omit the `Account` field.** 
+
 Of course PayFabric also supports merchant update an existing card. However for some reasons, card number is not able to be updated. If you must update card number, you have to delete the existing and create a new one.
 
 * Request URI: `https://sandbox.payfabric.com/rest/v1/api/wallet/update`
