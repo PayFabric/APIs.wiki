@@ -238,7 +238,7 @@ To reduce the effort of PCI compliance audit, merchants can store customer credi
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Wallet/Add.cs) 
 
 ```php
-// Sample JSON Payload
+// Sample Request Payload
 {
   "Tender": "CreditCard",
   "Customer": "1",
@@ -317,6 +317,106 @@ It's a common scenario that retrieving all cards by customer. PayFabric will ret
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Wallet/Retrieve.cs) 
 * Response: An array of [Card](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
+
+```php
+// Sample Response Payload
+[
+  {
+    "Aba": "",
+    "Account": "XXXXXXXXXXXX9529",
+    "AccountType": "",
+    "Billto": {
+      "City": "San Francisco",
+      "Country": "USA",
+      "Customer": "",
+      "Email": "",
+      "ID": "13095a1c-6678-4c5f-a4df-f9def1df33e8",
+      "Line1": "600 Ellis Street",
+      "Line2": "",
+      "Line3": "",
+      "ModifiedOn": "1\/1\/0001 12:00:00 AM",
+      "Phone": "",
+      "State": "CA",
+      "Zip": "94109"
+    },
+    "CVC": null,
+    "CardHolder": {
+      "DriverLicense": "",
+      "FirstName": "Herb",
+      "LastName": "Caen",
+      "MiddleName": "",
+      "SSN": ""
+    },
+    "CardName": "Discover",
+    "CheckNumber": null,
+    "Customer": "1",
+    "ExpDate": "0716",
+    "GPAddressCode": "",
+    "GatewayToken": "",
+    "ID": "bae561b2-4579-45c1-9845-16de1cce4540",
+    "Identifier": "",
+    "IsDefaultCard": false,
+    "IsLocked": false,
+    "IsSaveCard": false,
+    "IssueNumber": "",
+    "ModifiedOn": "7\/27\/2014 7:45:30 PM",
+    "SetupId": null,
+    "StartDate": "",
+    "Tender": "CreditCard",
+    "UserDefine1": "",
+    "UserDefine2": "",
+    "UserDefine3": "",
+    "UserDefine4": ""
+  },
+  {
+    "Aba": "",
+    "Account": "XXXXXXXXXXXX6550",
+    "AccountType": "",
+    "Billto": {
+      "City": "San Francisco",
+      "Country": "USA",
+      "Customer": "",
+      "Email": "",
+      "ID": "13095a1c-6678-4c5f-a4df-f9def1df33e8",
+      "Line1": "600 Ellis Street",
+      "Line2": "",
+      "Line3": "",
+      "ModifiedOn": "1\/1\/0001 12:00:00 AM",
+      "Phone": "",
+      "State": "CA",
+      "Zip": "94109"
+    },
+    "CVC": null,
+    "CardHolder": {
+      "DriverLicense": "",
+      "FirstName": "Herb",
+      "LastName": "Caen",
+      "MiddleName": "",
+      "SSN": ""
+    },
+    "CardName": "Visa",
+    "CheckNumber": null,
+    "Customer": "1",
+    "ExpDate": "0719",
+    "GPAddressCode": "",
+    "GatewayToken": "",
+    "ID": "d0bcb0e7-a35a-417e-b868-5dc09e1f590b",
+    "Identifier": "",
+    "IsDefaultCard": false,
+    "IsLocked": false,
+    "IsSaveCard": false,
+    "IssueNumber": "",
+    "ModifiedOn": "7\/27\/2014 5:20:12 PM",
+    "SetupId": null,
+    "StartDate": "",
+    "Tender": "CreditCard",
+    "UserDefine1": "",
+    "UserDefine2": "",
+    "UserDefine3": "",
+    "UserDefine4": ""
+  }
+]
+```
 
 ## Gateways
 This section documents PayFabric’s resources related to Payment Gateways.
