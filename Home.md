@@ -519,6 +519,80 @@ Gateway account profile is mandatory to successfully submit payment to gateway. 
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/GatewayAccount/Retrieve.cs)
 * Response: [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#gateway-account)
 
+```php
+{
+  "CardClass": "ECheck",
+  "CardClassID": "7",
+  "Connector": "PayflowPro",
+  "Fields": [
+    {
+      "Key": "Server.Address",
+      "Value": "https:\/\/api.sandbox.paypal.com"
+    },
+    {
+      "Key": "Server.Port",
+      "Value": "443"
+    },
+    {
+      "Key": "Server.ProxyAddress",
+      "Value": ""
+    },
+    {
+      "Key": "Server.ProxyPort",
+      "Value": ""
+    },
+    {
+      "Key": "Server.ProxyUserID",
+      "Value": ""
+    },
+    {
+      "Key": "Server.ProxyPassword",
+      "Value": ""
+    },
+    {
+      "Key": "Server.TimeOut",
+      "Value": ""
+    },
+    {
+      "Key": "Partner",
+      "Value": ""
+    },
+    {
+      "Key": "Vendor",
+      "Value": ""
+    },
+    {
+      "Key": "UserID",
+      "Value": "kaycebasques+Samsonite@gmail.com"
+    },
+    {
+      "Key": "Password",
+      "Value": "Samsonite"
+    },
+    {
+      "Key": "MerchantDescriptor",
+      "Value": ""
+    },
+    {
+      "Key": "MerchantServiceNumber",
+      "Value": ""
+    },
+    {
+      "Key": "CommodityCode",
+      "Value": ""
+    },
+    {
+      "Key": "VATNumber",
+      "Value": ""
+    }
+  ],
+  "ID": "d468606d-7323-4c9c-9612-7ffb114315f1",
+  "Name": "Samsonite",
+  "Processor": "PayPal",
+  "ProcessorID": "22"
+}
+```
+
 ## Customers
 This section documents PayFabric’s resources related to Customers.
 ### Retrieve Shipping Addresses By Customer
