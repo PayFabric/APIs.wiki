@@ -431,6 +431,83 @@ This method call will return all gateway account profiles by PayFabric account.
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/GatewayAccount/RetrieveAll.cs) 
 * Response: An array of [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#gateway-account)
 
+```php
+// Sample Response Payload
+[
+  {
+    "CardClass": "ECheck",
+    "CardClassID": "7",
+    "Connector": "PayflowPro",
+    "Fields": [
+      {
+        "Key": "Server.Address",
+        "Value": "https:\/\/api.sandbox.paypal.com"
+      },
+      {
+        "Key": "Server.Port",
+        "Value": "443"
+      },
+      {
+        "Key": "Server.ProxyAddress",
+        "Value": ""
+      },
+      {
+        "Key": "Server.ProxyPort",
+        "Value": ""
+      },
+      {
+        "Key": "Server.ProxyUserID",
+        "Value": ""
+      },
+      {
+        "Key": "Server.ProxyPassword",
+        "Value": ""
+      },
+      {
+        "Key": "Server.TimeOut",
+        "Value": ""
+      },
+      {
+        "Key": "Partner",
+        "Value": ""
+      },
+      {
+        "Key": "Vendor",
+        "Value": ""
+      },
+      {
+        "Key": "UserID",
+        "Value": "kaycebasques+Samsonite@gmail.com"
+      },
+      {
+        "Key": "Password",
+        "Value": "Samsonite"
+      },
+      {
+        "Key": "MerchantDescriptor",
+        "Value": ""
+      },
+      {
+        "Key": "MerchantServiceNumber",
+        "Value": ""
+      },
+      {
+        "Key": "CommodityCode",
+        "Value": ""
+      },
+      {
+        "Key": "VATNumber",
+        "Value": ""
+      }
+    ],
+    "ID": "d468606d-7323-4c9c-9612-7ffb114315f1",
+    "Name": "Samsonite",
+    "Processor": "PayPal",
+    "ProcessorID": "22"
+  }
+]
+```
+
 ### Retrieve a Gateway Account Profile By ID
 Gateway account profile is mandatory to successfully submit payment to gateway. These profiles are configured on PayFabric portal. Please go back to [Setup Gateway Account] for more information. Only the fields which are identifying a gateway account profile will be returned to developers. `id` is part of URL which is refering to the unique identifier of gateway account profile.
 
