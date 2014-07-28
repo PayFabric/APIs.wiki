@@ -237,6 +237,29 @@ To reduce the effort of PCI compliance audit, merchants can store customer credi
 * Request Payload: [Card](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Wallet/Add.cs) 
 
+```
+/* Sample JSON Payload
+ * The following sample contains the minimum fields required to create a new card. */
+{
+  "Tender": "CreditCard",
+  "Customer": "1",
+  "Account": "4032030806166550",
+  "ExpDate": "0719",
+  "CardHolder": {
+    "FirstName": "Herb",
+    "LastName": "Caen"
+  },
+  "Billto": {
+    "Customer": "Herb Caen",
+    "Line1": "600 Ellis Street",
+    "City": "San Francisco",
+    "State": "CA",
+    "Country": "USA",
+    "Zip": "94109"
+  }
+}
+```
+
 ```c#
 // Sample response
 {
