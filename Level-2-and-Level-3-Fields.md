@@ -1,13 +1,9 @@
-# Summary
-
+# Level 2 and 3 Fields
 Business, corporate, and purchasing cards are used just like personal credit and debit cards. However, these cards carry higher interchange rates because they offer employers high value (and costly) features such as enhanced reporting and statements. Many merchants can qualify for lower commercial rates  by collecting the more in‑depth Level 2 and Level 3 data with each commercial card transaction.
 
-# Programing Instructions
-
-Developers can encode level 2 and level 3 fields into `Document` attribute of JSON object [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction) to submit fields onto PayFabric. Below code section is the sample json text.
-
-```c#
-// Sample JSON string for L2/3 fields
+## Example
+When submitting a [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction) developers can incorporate Level 2 and Level 3 fields into the ``Document`` field of the Transaction object. Below is an example JSON transaction object that includes Level 2 and 3 fields.
+```json
 {
   "Amount": "3225.00",
   "Tender": "CreditCard",
@@ -63,14 +59,14 @@ Developers can encode level 2 and level 3 fields into `Document` attribute of JS
   }
 }
 ```
-
-There are a few rules for entering the level 2 and level 3 fields, as below
+## Usage
+The table below describes the requirements for various Level 2 fields.
 
 | Fileds             | How Data must be entered|
 | -------------------| :-----------------------|
 | InvoiceNumber      | Must not be all spaces or zero|
 | PONumber           | Must not be all spaces or zero|
-| TaxExempt          | "Y" or "N"               |
+| TaxExempt          | ``Y`` or ``N``               |
 | TaxAmount          | No comma and must be greater than zero once "TaxExempt" is "N". e.g. "4267.00"|
 | DiscountAmount     | No comma. Must be equal to the sum of all items' discount amount|
 | DutyAmount         | No comma. Must be equal to the sum of all items' duty amount       |
@@ -82,7 +78,7 @@ There are a few rules for entering the level 2 and level 3 fields, as below
 | VATTaxAmount       |
 | VATTaxRate         | 
 
-Also, please submit below level 3 item fields.
+The table below describes the requirements for Level 3 fields.
 
 | Fileds             | How Data must be entered|
 | -------------------| :-----------------------|
