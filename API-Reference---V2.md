@@ -4,7 +4,7 @@ This is the official reference documentation for the PayFabric REST API.
 Note the following:
 * In the request examples of this document, we use the base URI of the PayFabric sandbox server (``https://sandox.payfabric.com``). When you launch your production application you must replace the references to the PayFabric sandbox server base URI with the base URI of the PayFabric production server (``https://www.payfabric.com``).
 * A `Card` can mean a credit card or an [eCheck](http://www.echeck.org/overview/what.html).
-* Every PayFabric API resource requires [authentication](https://github.com/PayFabric/APIs#authentication).
+* Every PayFabric API resource requires [authentication](https://github.com/PayFabric/APIs/tree/v2#authentication).
 
 ## Transactions
 This section documents API resources related to payment transactions.
