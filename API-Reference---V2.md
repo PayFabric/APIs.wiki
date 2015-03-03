@@ -20,8 +20,8 @@ If you would prefer to create and submit the transaction in a single request see
 * HTTP Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
-* Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction)
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Transaction/Create.cs)
+* Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Object-V2#transaction)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Transaction/Create.cs)
 
 #### Response
 ```json
@@ -38,12 +38,12 @@ Updates an existing transaction.
 
 If the transaction has not been submitted to a payment gateway, then all fields can be updated. If the transaction has already been submitted, only the “UserDefined” fields can be updated.
 
-* Request URI: `https://sandbox.payfabric.com/rest/v1/api/transaction/update`
+* Request URI: `https://sandbox.payfabric.com/v2/rest/api/transaction/update`
 * HTTP Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
-* Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction)
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Transaction/Update.cs) 
+* Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#transaction)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/V2/net40/Transaction/Update.cs) 
 
 #### Response
 ```json
@@ -57,15 +57,15 @@ Submits a transaction to a payment gateway.
 
 You must create the transaction (see [Create a Transaction](#create-a-transaction)) on the PayFabric server and set all required fields before attempting to submit the transaction to a payment gateway.
 
-* Resource: `https://sandbox.payfabric.com/rest/v1/api/transaction/process/{trx_key}`
+* Resource: `https://sandbox.payfabric.com/V2/rest/api/transaction/process/{trx_key}?cvc={CVC}`
 * HTTP Method: `GET`
-* URL Parameters: `trx_key`
+* URL Parameters: `trx_key`,`cvc`
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Transaction/Process.cs) 
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/V2/net40/Transaction/Process.cs) 
 
 #### Response
-Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction-response) object.
+Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#transaction-response) object.
 ```json
 {
     "AVSAddressResponse":"Y",
@@ -86,17 +86,17 @@ Upon success, PayFabric returns a [Transaction Response](https://github.com/PayF
 ### Create and Submit a Transaction by Transaction Object
 Creates a transaction and submits the transaction to the payment gateway in a single request.
 
-Use this resource if you want to create and submit a transaction to a payment gateway in a single request. See [Create an Transaction](https://github.com/PayFabric/APIs/wiki#create-a-transaction) and [Submit a Transaction to Payment Gateway by Transaction Key](https://github.com/PayFabric/APIs/wiki#submit-a-transaction-to-payment-gateway-by-transaction-key) if you would rather execute these two steps as separate operations.
+Use this resource if you want to create and submit a transaction to a payment gateway in a single request. See [Create an Transaction](https://github.com/PayFabric/APIs/wiki/API-Reference---V2#create-a-transaction) and [Submit a Transaction to Payment Gateway by Transaction Key](https://github.com/PayFabric/APIs/wiki/API-Reference---V2#submit-a-transaction-to-payment-gateway-by-transaction-key) if you would rather execute these two steps as separate operations.
 
-* Resource: `https://sandbox.payfabric.com/rest/v1/api/transaction/process`
+* Resource: `https://sandbox.payfabric.com/v2/rest/api/transaction/process?cvc={CVC}`
 * HTTP Method: `POST`
-* URL Parameters: N/A
+* URL Parameters: `CVC`
 * Content-Type: `application/json`
-* Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction)
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Transaction/Process.cs) 
+* Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#transaction)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/V2/net40/Transaction/Process.cs) 
 
 #### Response
-Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction-response) object.
+Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#transaction-response) object.
 ```json
 {
 	"AVSAddressResponse":"Y",
@@ -119,26 +119,26 @@ Retrieves a transaction from the PayFabric server. To retrieve a transaction you
 
 Credit card and account numbers are returned in a masked format. PayFabric never returns credit card or account numbers in plaintext.
 
-* Resource: `https://sandbox.payfabric.com/rest/v1/api/transaction/{trx_key}`
+* Resource: `https://sandbox.payfabric.com/v2/rest/api/transaction/{trx_key}`
 * HTTP Method: `GET`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Transaction/Retrieve.cs) 
-* Response: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/V2/net40/Transaction/Retrieve.cs) 
+* Response: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#transaction)
 
 ### Capture a Pre-Authorized Transaction
 Pre-Authorized transactions are also known as "BOOK" transactions. This resource enables you to execute BOOK transactions. In a BOOK transaction a merchant captures exactly the same amount as the original amount.
 
-* Resource: `https://sandbox.payfabric.com/rest/v1/api/reference/{trx_key}?trxtype=Ship`
+* Resource: `https://sandbox.payfabric.com/v2/rest/api/reference/{trx_key}?trxtype=Ship`
 * HTTP Method: `GET`
-* URL Parameters: N/A
+* URL Parameters: `trx_key`,`trxtype`
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Transaction/Capture.cs) 
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Transaction/Capture.cs) 
 
 #### Response
-Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction-response) object.
+Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#transaction-response) object.
 ```json
 {
 	"AVSAddressResponse":"Y",
@@ -159,17 +159,17 @@ Upon success, PayFabric returns a [Transaction Response](https://github.com/PayF
 ### Cancel a Transaction
 Cancels a transaction.
 
-This resource attempts to cancel a transaction that has already been submitted to a Payment Gateway. PayFabric attempts to cancel a transaction by submitting a VOID transaction to the Payment Gateway. A transaction can only be cancelled if it has not been settled between banks. The settlement time is determined by your Payment Gateway. If a transaction cannot be cancelled, you can [Refund the Customer](https://github.com/PayFabric/APIs/wiki#refund-a-customer) instead.
+This resource attempts to cancel a transaction that has already been submitted to a Payment Gateway. PayFabric attempts to cancel a transaction by submitting a VOID transaction to the Payment Gateway. A transaction can only be cancelled if it has not been settled between banks. The settlement time is determined by your Payment Gateway. If a transaction cannot be cancelled, you can [Refund the Customer](#refund-a-customer) instead.
 
-* Resource: `https://sandbox.payfabric.com/rest/v1/api/reference/{trx_key}?trxtype=VOID`
+* Resource: `https://sandbox.payfabric.com/v2/rest/api/reference/{trx_key}?trxtype=VOID`
 * HTTP Method: `GET`
-* URL Parameters: N/A
+* URL Parameters: `trx_key`, `trxtype`
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Transaction/Cancel.cs) 
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Transaction/Cancel.cs) 
 
 #### Response  
-Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Objects#transaction-response) object.
+Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#transaction-response) object.
 ```json
 {
 	"AVSAddressResponse":"Y",
@@ -190,7 +190,8 @@ Upon success, PayFabric returns a [Transaction Response](https://github.com/PayF
 ### Refund a Customer
 Refunds a customer for a previously processed transaction.
 
-To refund a customer, you just submit a CREDIT to the customer that is owed the refund. The amount of the transaction should match the amount that is due to the customer. To perform a CREDIT transaction, you just create a transaction object, set the ``Type`` field to ``Credit``, and then use [Create and Submit a Transaction by Transaction Object](https://github.com/PayFabric/APIs/wiki#create-and-submit-a-transaction-by-transaction-object) to execute the transaction.
+To refund a customer, you just submit a CREDIT to the customer that is owed the refund. The amount of the transaction should match the amount that is due to the customer. To perform a CREDIT transaction, you just create a transaction object, set the ``Type`` field to ``Credit``, and then use [Create and Submit a Transaction by Transaction Object](#create-and-submit-a-transaction-by-transaction-object) to execute the transaction.
+
 #### Request
 Below is a sample of a CREDIT transaction object. The ``Type`` field should be set to ``Credit``. The ``Card`` field should be set to the credit card that will receive the refund.
 ```json
@@ -236,12 +237,12 @@ Saves a customer credit card in the PayFabric server.
 
 Saving customer credit cards in the PayFabric server reduces the requirements for passing a PCI compliance audit.
 
-* Resource: `https://sandbox.payfabric.com/rest/v1/api/wallet/create`
+* Resource: `https://sandbox.payfabric.com/v2/rest/api/wallet/create`
 * HTTP Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
-* Request Payload: [Card](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Wallet/Add.cs) 
+* Request Payload: [Card](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#card)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Wallet/Add.cs) 
 
 #### Request
 ```json
@@ -280,12 +281,12 @@ To update a credit card, you create a `Card` object and enter your changes into 
 
 PayFabric cannot update the card number of an existing card. To update a card number, delete the old card record and create a new one.
 
-* Resource: `https://sandbox.payfabric.com/rest/v1/api/wallet/update`
+* Resource: `https://sandbox.payfabric.com/v2/rest/api/wallet/update`
 * HTTP Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
-* Request Payload: [Card](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Wallet/Update.cs) 
+* Request Payload: [Card](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#card)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Wallet/Update.cs) 
 
 #### Response
 ```json
@@ -301,12 +302,12 @@ This action is permanent. Credit card information cannot be recovered after it h
 
 In the URL of this resource you must provide one parameter, ``id``. This parameter corresponds to the ID of the card. PayFabric generated this random ID when the card was created. Use [Get Cards by Customer](#get-cards-by-customer) to retrieve a list of all of a customer's existing credit cards, including the ID for each card.
 
-* Resource: `https://sandbox.payfabric.com/rest/v1/api/wallet/delete/{id}`
+* Resource: `https://sandbox.payfabric.com/v2/rest/api/wallet/delete/{id}`
 * HTTP Method: `GET`
 * URL Parameters: `id`
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Wallet/Remove.cs)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Wallet/Remove.cs)
 
 #### Response
 ```json
@@ -322,13 +323,13 @@ Credit card numbers are returned in masked format.
 
 In the URL of this resource you must provide two paramters, ``customer`` and ``tender``. ``customer`` is the Customer ID. ``tender`` is the type of card you want to retrieve. Setting ``tender`` to ``CreditCard`` returns all credit cards on record for this customer. Setting it to ``ECheck`` returns all eChecks on record.
 
-* Request URI: `https://sandbox.payfabric.com/rest/v1/api/wallet/get/{customer}?tender={TENDER_TYPE}`
+* Request URI: `https://sandbox.payfabric.com/v2/rest/api/wallet/get/{customer}?tender={TENDER_TYPE}`
 * HTTP Method: `GET`
 * URL Parameters: `tender`(CreditCard|ECheck)
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/Wallet/Retrieve.cs) 
-* Response: An array of [Card](https://github.com/PayFabric/APIs/wiki/API-Objects#card)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Wallet/Retrieve.cs) 
+* Response: An array of [Card](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#card)
 
 #### Response
 ```json
@@ -435,13 +436,13 @@ This section documents PayFabric’s resources related to Payment Gateways.
 ### Get All Payment Gateways
 This resource returns information for every Payment Gateway currently on record in the PayFabric server.
 
-* Resource: `https://sandbox.payfabric.com/rest/v1/api/setupid`
+* Resource: `https://sandbox.payfabric.com/v2/rest/api/setupid`
 * HTTP Method: `GET`
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/GatewayAccount/RetrieveAll.cs) 
-* Response: An array of [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#gateway-account)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/GatewayAccount/RetrieveAll.cs) 
+* Response: An array of [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects-v2#gateway-account)
 
 #### Response
 ```json
@@ -529,13 +530,13 @@ Only the fields that uniquely identify a single Payment Gateway account will be 
 
 In the URL of this resource you must provide one parameter, ``id``. ``id`` the unique identifier for the Payment Gateway that you specified when creating the Payment Gateway account via the PayFabric web portal.
 
-* Resource: `https://sandbox.payfabric.com/rest/v1/api/setupid/{id}`
+* Resource: `https://sandbox.payfabric.com/v2/rest/api/setupid/{id}`
 * HTTP Method: `GET`
-* URL Parameters: N/A
+* URL Parameters: "id"(Gateway Account Profile GUID)
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/GatewayAccount/Retrieve.cs)
-* Response: [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects#gateway-account)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/GatewayAccount/Retrieve.cs)
+* Response: [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Object-V2#gateway-account-profile)
 
 ```json
 {
@@ -618,23 +619,23 @@ Retrieves all shipping addresses currently on record for a single customer.
 
 In the URL of this resource you must provide one parameter, ``customer``. ``customer`` is the ID of the customer which you specified when creating the customer account via the PayFabric web portal.
 
-* Resource: `https://sandbox.payfabric.com/rest/v1/api/addresses/{customer}`
+* Resource: `https://sandbox.payfabric.com/v2/rest/api/addresses/{customer}`
 * HTTP Method: `GET`
-* URL Parameters: N/A
+* URL Parameters: `customer`(Customer ID)
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/ShippingAddress/RetrieveByCustomer.cs) 
-* Response: An array of [Address](https://github.com/PayFabric/APIs/wiki/API-Objects#address)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/ShippingAddress/RetrieveByCustomer.cs) 
+* Response: An array of [Address](https://github.com/PayFabric/APIs/wiki/API-Objects-v2#address)
 
 ### Get Shipping Address By ID
 Retrieves a single shipping address for a single customer. 
 
 In the URL of this resource you must provide one parameter, ``id``. ``id`` is the Customer ID. You created this ID when creating the customer account via the PayFabric web portal.
 
-* Request URI: `https://sandbox.payfabric.com/rest/v1/api/address/{id}`
+* Request URI: `https://sandbox.payfabric.com/v2/rest/api/address/{id}`
 * HTTP Method: `GET`
-* URL Parameters: N/A
+* URL Parameters: `id`(Address record GUID on PayFabric)
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/master/net40/ShippingAddress/Retrieve.cs) 
-* Response: [Address](https://github.com/PayFabric/APIs/wiki/API-Objects#address)
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/ShippingAddress/Retrieve.cs) 
+* Response: [Address](https://github.com/PayFabric/APIs/wiki/API-Objects-v2#address)
