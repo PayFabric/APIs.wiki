@@ -52,7 +52,7 @@ The Card object represents a Credit Card or eCheck of a customer.
 | CardName        | String | Type of credit card: ``Visa``, ``Mastercard``, ``Discover``, etc. Only valid for credit cards. | 
 | IsDefaultCard   | Boolean | Indicates whether this is the primary card of the customer. Default value is ``False``. |  
 | IsLocked        | Boolean | Indicates whether the card is locked. Default value is ``False``.|  
-| IsSaveCard      | Boolean | Indicates whether to save this card in the customer's wallet. This attribute is only valid and should only be included in the object when using [Create and Submit a Transaction by Transaction Object](https://github.com/PayFabric/APIs/wiki/API-Reference#create-and-submit-a-transaction-by-transaction-object). |  
+| IsSaveCard      | Boolean | Indicates whether to save this card in the customer's wallet. This attribute is only valid and should only be included in the object when using [Create and Submit a Transaction by Transaction Object](https://github.com/PayFabric/APIs/wiki/API-Reference---V2#create-and-submit-a-transaction-by-transaction-object). |  
 | ModifiedOn      | Date | Timestamp indicating when this record was last modified. |  
 | CardHolder*      | [Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#cardholder) | Cardholder object. |  
 | Billto          | [Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#address) | Address object. The required rule of address object will apply once if it is not NULL.| 
