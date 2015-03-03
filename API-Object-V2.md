@@ -2,7 +2,7 @@
 PayFabric uses JSON objects to send and receive client data. This is the official reference documentation for JSON objects used in the PayFabric REST API.
 
 ## Address
-Address objects represent the shipping or billing address of a customer. This object may be included as a child attribute of other JSON objects (such as [Card](#card)).
+Address objects represent the shipping or billing address of a customer. This object may be included as a child attribute of other JSON objects (such as [Card](https://github.com/PayFabric/APIs/wiki/API-Object-V2#card)).
 
 | Attribute  | Data Type| Definition|
 | :-----------|:---------| :---------| 
