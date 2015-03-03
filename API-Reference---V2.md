@@ -42,7 +42,7 @@ If the transaction has not been submitted to a payment gateway, then all fields 
 * HTTP Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
-* Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#transaction)
+* Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Object-V2#transaction)
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/V2/net40/Transaction/Update.cs) 
 
 #### Response
