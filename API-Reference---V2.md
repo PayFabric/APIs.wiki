@@ -31,7 +31,7 @@ If you would prefer to create and submit the transaction in a single request see
 ```
 
 #### Related Reading
-* [How to Submit Level 2/3 Fields](https://github.com/PayFabric/APIs/wiki/Level-2-and-Level-3-Fields)
+* [How to Submit Level 2 and 3 Fields](https://github.com/PayFabric/APIs/wiki/Level-2-and-Level-3-Fields)
 
 ### Update a Transaction
 Updates an existing transaction. 
