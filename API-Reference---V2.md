@@ -65,7 +65,7 @@ You must create the transaction (see [Create a Transaction](#create-a-transactio
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/V2/net40/Transaction/Process.cs) 
 
 #### Response
-Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#transaction-response) object.
+Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Object-V2#transaction-response) object.
 ```json
 {
     "AVSAddressResponse":"Y",
@@ -96,7 +96,7 @@ Use this resource if you want to create and submit a transaction to a payment ga
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/V2/net40/Transaction/Process.cs) 
 
 #### Response
-Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#transaction-response) object.
+Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Object-V2#transaction-response) object.
 ```json
 {
 	"AVSAddressResponse":"Y",
@@ -125,7 +125,7 @@ Credit card and account numbers are returned in a masked format. PayFabric never
 * Content-Type: `application/json`
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/V2/net40/Transaction/Retrieve.cs) 
-* Response: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#transaction)
+* Response: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Object-V2#transaction)
 
 ### Capture a Pre-Authorized Transaction
 Pre-Authorized transactions are also known as "BOOK" transactions. This resource enables you to execute BOOK transactions. In a BOOK transaction a merchant captures exactly the same amount as the original amount.
@@ -138,7 +138,7 @@ Pre-Authorized transactions are also known as "BOOK" transactions. This resource
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Transaction/Capture.cs) 
 
 #### Response
-Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#transaction-response) object.
+Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Object-V2#transaction-response) object.
 ```json
 {
 	"AVSAddressResponse":"Y",
@@ -169,7 +169,7 @@ This resource attempts to cancel a transaction that has already been submitted t
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Transaction/Cancel.cs) 
 
 #### Response  
-Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#transaction-response) object.
+Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Object-V2#transaction-response) object.
 ```json
 {
 	"AVSAddressResponse":"Y",
