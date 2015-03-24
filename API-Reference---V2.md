@@ -62,7 +62,7 @@ You must create the transaction (see [Create a Transaction](#create-a-transactio
 * URL Parameters: `trx_key`,`cvc`
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/V2/net40/Transaction/Process.cs) 
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Transaction/Process.cs)
 
 #### Response
 Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Object-V2#transaction-response) object.
@@ -93,7 +93,7 @@ Use this resource if you want to create and submit a transaction to a payment ga
 * URL Parameters: `CVC`
 * Content-Type: `application/json`
 * Request Payload: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#transaction)
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/V2/net40/Transaction/Process.cs) 
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Transaction/Process.cs) 
 
 #### Response
 Upon success, PayFabric returns a [Transaction Response](https://github.com/PayFabric/APIs/wiki/API-Object-V2#transaction-response) object.
@@ -124,7 +124,7 @@ Credit card and account numbers are returned in a masked format. PayFabric never
 * URL Parameters: N/A
 * Content-Type: `application/json`
 * Request Payload: N/A
-* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/V2/net40/Transaction/Retrieve.cs) 
+* Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Transaction/Retrieve.cs) 
 * Response: [Transaction](https://github.com/PayFabric/APIs/wiki/API-Object-V2#transaction)
 
 ### Capture a Pre-Authorized Transaction
