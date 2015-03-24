@@ -119,7 +119,7 @@ The Transaction object represents a single transaction that will pass through Pa
 | Type*           | String | Transaction type. Valid values are ``Sale``,``Book``,``Ship``,``Void``,``Credit``. |  
 | BatchNumber     | String | Batch number name. For submitting multiple transactions in a single batch. |  
 | ModifiedOn      | Date| Timestamp indicating when this transaction was last modified. |  
-| Shipto   | [Object](https://github.com/PayFabric/APIs/wiki/API-Objects#address)| Address object. |  
+| Shipto   | [Object](https://github.com/PayFabric/APIs/wiki/API-Objects#address) | Address object. The required rule of address object will apply once if it is not NULL.| 
 | ReqAuthCode          | String | Flag indicating whether to require an authentication code. This is required for ``Force`` transactions. |
 | ReqOriginid          | String | Flag indicating whether to require Origin ID. This is required for ``Void`` and ``Ship`` transactions. |
 | ReqTrxTag            | String | Flag indicating whether to require a transaction tag. This is required by FirstData for ``Void`` and ``Ship`` transactions. |
