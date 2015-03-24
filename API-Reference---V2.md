@@ -12,7 +12,7 @@ This section documents API resources related to payment transactions.
 ### Create a Transaction
 Creates a new payment transaction on PayFabric. 
 
-This resource does not submit the transaction to the Payment Gateway. It only creates a record of the transaction on the PayFabric server. You can think of it as an intended transaction which has not yet been executed. Use [Submit Transaction to Payment Gateway by Transaction Key](#submit-transaction-to-payment-gateway-by-transaction-key) to actually submit the transaction to a Payment Gateway.
+This resource does not submit the transaction to the Payment Gateway. It only creates a record of the transaction on the PayFabric server. You can think of it as an intended transaction which has not yet been executed. Use [Submit a Transaction to Payment Gateway by Transaction Key](#submit-a-transaction-to-payment-gateway-by-transaction-key) to actually submit the transaction to a Payment Gateway.
 
 If you would prefer to create and submit the transaction in a single request see [Create and Submit a Transaction By Transaction Object](#create-and-submit-a-transaction-by-transaction-object).
 
