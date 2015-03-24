@@ -442,7 +442,7 @@ This resource returns information for every Payment Gateway currently on record 
 * Content-Type: `application/json`
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/GatewayAccount/RetrieveAll.cs) 
-* Response: An array of [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Objects-v2#gateway-account)
+* Response: An array of [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Object-v2#gateway-account)
 
 #### Response
 ```json
@@ -625,7 +625,7 @@ In the URL of this resource you must provide one parameter, ``customer``. ``cust
 * Content-Type: `application/json`
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/ShippingAddress/RetrieveByCustomer.cs) 
-* Response: An array of [Address](https://github.com/PayFabric/APIs/wiki/API-Objects-v2#address)
+* Response: An array of [Address](https://github.com/PayFabric/APIs/wiki/API-Object-v2#address)
 
 ### Get Shipping Address By ID
 Retrieves a single shipping address for a single customer. 
@@ -638,4 +638,4 @@ In the URL of this resource you must provide one parameter, ``id``. ``id`` is th
 * Content-Type: `application/json`
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/ShippingAddress/Retrieve.cs) 
-* Response: [Address](https://github.com/PayFabric/APIs/wiki/API-Objects-v2#address)
+* Response: [Address](https://github.com/PayFabric/APIs/wiki/API-Object-v2#address)
