@@ -275,7 +275,7 @@ Upon success, PayFabric generates a random ID for this card. This ID is containe
 ```
 
 ### Update an Existing Card
-Updates the information of an existing credit card record that you have stored in the PayFabric server. You must create the credit card record before you can use this resource (see [Create a Credit Card](#create-a-credit-card)
+Updates the information of an existing credit card record that you have stored in the PayFabric server. You must create the credit card record before you can use this resource (see [Create a Credit Card])(#create-a-credit-card)
 
 To update a credit card, you create a `Card` object and enter your changes into the object. You then send this object to PayFabric in the body of your HTTP request. PayFabric will read the object and update all of the fields that do not match its existing database record for the card. **When you update a `Card`, omit the `Account` field.** 
 
