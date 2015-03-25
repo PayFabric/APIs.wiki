@@ -668,5 +668,3 @@ Hosted payment page accepts below query string to satisfy some specific situatio
 |tempsave|When the value is 1, then user can only save the transaction on hosted payment page.|
 |cardswipe|When the value is true, then PayFabric will start processing the transaction automatically once user swipe the card. But still user can enter card info manually by click Cancel button on the pop up card swipe message box.|
 |themename|This parameter is to support If the value is an existing theme name, then checkout page will use this theme; If the value is an unexisting theme name, then checkout page will use the device default theme.|
-
-### Configuration
