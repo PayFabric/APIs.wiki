@@ -659,13 +659,13 @@ Pre-condition:
 ![Hosted payment page](https://s3-us-west-1.amazonaws.com/github-screenshot-repository/v2/HostedPaymentPage.png "Hosted payment page") 
 
 ### Query string for Hosted Payment Page
-Hosted payment page accepts below query string to satisfy some specific situations.
+Hosted payment page accepts below query string to satisfy some specific situations. You can use below query string by add them to your hosted payment page URL and connect with '&'.
 | QueryString| Description | 
 | ------------- | :------------- | 
-|&Country=&Street1=&Street2=&Street3=&City=&State=&Zip=&Email=&Phone=|This query string can pass billing address to hosted create wallet page and hosted payment page, but for hosted payment page, this query string only works when there is no selected card.|
-|&USEDEFAULTWALLET|When the value is 0, then the default wallet won't load out while open hosted payment page. And if you set the value as 1 or don't use this parameter, then PayFabric will load the default wallet on hosted payment page by default.|
-|&tempsave|When the value is 1, then user can only save the transaction on hosted payment page.|
-|&cardswipe|When the value is true, then PayFabric will start processing the transaction automatically once user swipe the card. But still user can enter card info manually by click Cancel button on the pop up card swipe message box.|
-|&themename|This parameter is to support If the value is an existing theme name, then checkout page will use this theme; If the value is an unexisting theme name, then checkout page will use the device default theme.|
+|Country=&Street1=&Street2=&Street3=&City=&State=&Zip=&Email=&Phone= |This query string can pass billing address to hosted create wallet page and hosted payment page, but for hosted payment page, this query string only works when there is no selected card.|
+|USEDEFAULTWALLET|When the value is 0, then the default wallet won't load out while open hosted payment page. And if you set the value as 1 or don't use this parameter, then PayFabric will load the default wallet on hosted payment page by default.|
+|tempsave|When the value is 1, then user can only save the transaction on hosted payment page.|
+|cardswipe|When the value is true, then PayFabric will start processing the transaction automatically once user swipe the card. But still user can enter card info manually by click Cancel button on the pop up card swipe message box.|
+|themename|This parameter is to support If the value is an existing theme name, then checkout page will use this theme; If the value is an unexisting theme name, then checkout page will use the device default theme.|
 
 
