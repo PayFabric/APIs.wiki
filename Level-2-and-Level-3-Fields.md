@@ -62,7 +62,7 @@ When submitting a [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objec
 ## Usage
 The table below describes the requirements for various Level 2 fields.
 
-| Fileds             | How data must be entered|
+| Fields             | How data must be entered|
 | -------------------| :-----------------------|
 | InvoiceNumber      | Must not be all spaces or zero|
 | PONumber           | Must not be all spaces or zero|
@@ -80,7 +80,7 @@ The table below describes the requirements for various Level 2 fields.
 
 The table below describes the requirements for Level 3 fields.
 
-| Fileds             | How data must be entered|
+| Fields             | How data must be entered|
 | -------------------| :-----------------------|
 | ItemAmount         | Must not be all spaces or all zeros, and last two digits are implied decimal places  | 
 | ItemCommodityCode  | Must not be all spaces or all zeros. Refer to document to the right for your industry’s commodity code. | 
