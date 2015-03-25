@@ -643,7 +643,8 @@ In the URL of this resource you must provide one parameter, ``id``. ``id`` is th
 This section documents how to embed PayFabric hosted payment page to your own app.
 
 ### Embed PayFabric Hosted Payment Page into your application.
-| Pre-condition:| 
+| Pre-condition:            | 
+| ------------- |
 |1. Check [Create token](https://github.com/PayFabric/APIs/blob/v2/README.md#authentication) to generate a token. Assume token value is @token.|
 |2. Check [Add a Card into Wallet](https://github.com/PayFabric/APIs/wiki/API-Reference---V2#create-a-credit-card) to create a new card. Assume ID is @cardID.|
 |3. Check [Create a New Transaction](https://github.com/PayFabric/APIs/wiki/API-Reference---V2#create-a-transaction) to create a transaction. Assume the transaction key is @trxkey.|
