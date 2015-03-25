@@ -660,7 +660,6 @@ Pre-condition:
 
 ### Query string for Hosted Payment Page
 Hosted payment page accepts below query string to satisfy some specific situations. You can use below query string by add them to your hosted payment page URL and connect with '&'.
-> 
 | QueryString| Description | 
 | :------------- | ------------- | 
 |Country=&Street1=&Street2=&Street3=<br/>&City=&State=&Zip=&Email=&Phone= |This query string can pass billing address to hosted create wallet page and hosted payment page, but for hosted payment page, this query string only works when there is no selected card.|
