@@ -241,7 +241,7 @@ Saving customer credit cards in the PayFabric server reduces the requirements fo
 * HTTP Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
-* Request Payload: [Card](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#card)
+* Request Payload: [Card](https://github.com/PayFabric/APIs/wiki/API-Object-V2#card)
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Wallet/Add.cs) 
 
 #### Request
@@ -285,7 +285,7 @@ PayFabric cannot update the card number of an existing card. To update a card nu
 * HTTP Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
-* Request Payload: [Card](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#card)
+* Request Payload: [Card](https://github.com/PayFabric/APIs/wiki/API-Object-V2#card)
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Wallet/Update.cs) 
 
 #### Response
@@ -329,7 +329,7 @@ In the URL of this resource you must provide two paramters, ``customer`` and ``t
 * Content-Type: `application/json`
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/Wallet/Retrieve.cs) 
-* Response: An array of [Card](https://github.com/PayFabric/APIs/wiki/API-Objects-V2#card)
+* Response: An array of [Card](https://github.com/PayFabric/APIs/wiki/API-Object-V2#card)
 
 #### Response
 ```json
@@ -442,7 +442,7 @@ This resource returns information for every Payment Gateway currently on record 
 * Content-Type: `application/json`
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/GatewayAccount/RetrieveAll.cs) 
-* Response: An array of [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Object-v2#gateway-account)
+* Response: An array of [GatewayAccount](https://github.com/PayFabric/APIs/wiki/API-Object-V2#gateway-account-profile)
 
 #### Response
 ```json
