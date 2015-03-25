@@ -16,7 +16,7 @@ This resource does not submit the transaction to the Payment Gateway. It only cr
 
 If you would prefer to create and submit the transaction in a single request see [Create and Submit a Transaction By Transaction Object](#create-and-submit-a-transaction-by-transaction-object).
 
-* Resource: `https://sandbox.payfabric.com/rest/V2/api/transaction/create`
+* Resource: `https://sandbox.payfabric.com/V2/rest/api/transaction/create`
 * HTTP Method: `POST`
 * URL Parameters: N/A
 * Content-Type: `application/json`
