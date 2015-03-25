@@ -662,7 +662,7 @@ Pre-condition:
 Hosted payment page accepts below query string to satisfy some specific situations. You can use below query string by add them to your hosted payment page URL and connect with '&'.
 > 
 | QueryString| Description | 
-| ------------- | :------------- | 
+| :------------- | ------------- | 
 |Country=&Street1=&Street2=&Street3=&City=&State=&Zip=&Email=&Phone= |This query string can pass billing address to hosted create wallet page and hosted payment page, but for hosted payment page, this query string only works when there is no selected card.|
 |USEDEFAULTWALLET|When the value is 0, then the default wallet won't load out while open hosted payment page. And if you set the value as 1 or don't use this parameter, then PayFabric will load the default wallet on hosted payment page by default.|
 |tempsave|When the value is 1, then user can only save the transaction on hosted payment page.|
