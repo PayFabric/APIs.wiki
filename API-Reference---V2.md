@@ -652,5 +652,8 @@ Pre-condition:
 3. Check [Create a New Transaction](https://github.com/PayFabric/APIs/wiki/API-Reference---V2#create-a-transaction) to create a transaction. Assume the transaction key is @trxkey.
 
 * Open create wallet page: Build your URL in this way "https://sandbox.payfabric.com/V2/Web/Wallet/create?Customer=AARONFIT0001&Tender=CreditCard&token=@token" to open hosted create wallet page.(Tender=CreditCard|ECheck)
+![Hosted create wallet page](https://s3-us-west-1.amazonaws.com/github-screenshot-repository/v2/HostedCreateWalletPage.png "Hosted create wallet page") 
 * Open edit wallet page: Build your URL in this way: "https://sandbox.payfabric.com/V2/Web/Wallet/edit?card=@cardID&token=@token" to open hosted edit wallet page.
+![Hosted edit wallet page](https://s3-us-west-1.amazonaws.com/github-screenshot-repository/v2/HostedEditWalletPage.png "Hosted edit wallet page") 
 * Open hosted payment page: Then build your URL in this way: "https://sandbox.payfabric.com/V2/Web/Transaction/Process?key=@trxkey&token=@token
+![Hosted payment page](https://s3-us-west-1.amazonaws.com/github-screenshot-repository/v2/HostedPaymentPage.png "Hosted payment page") 
