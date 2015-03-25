@@ -638,3 +638,15 @@ In the URL of this resource you must provide one parameter, ``id``. ``id`` is th
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/ShippingAddress/Retrieve.cs) 
 * Response: [Address](https://github.com/PayFabric/APIs/wiki/API-Object-v2#address)
+
+## Hosted Payment Page
+This section documents how to embed PayFabric hosted payment page to your own app.
+
+### Embed PayFabric Hosted Payment Page into your application.
+Pre-condition:
+1. Check [Create token](https://github.com/PayFabric/APIs/blob/v2/README.md#authentication) to generate a token. Assume token value is @token.
+2. Check [Add a Card into Wallet](https://github.com/PayFabric/APIs/wiki/API-Reference---V2#create-a-credit-card) to create a new card. Assume ID is @cardID.
+3. Check [Create a New Transaction](https://github.com/PayFabric/APIs/wiki/API-Reference---V2#create-a-transaction) to create a transaction. Assume the transaction key is @trxkey.
+* Open create wallet page: Build your URL in this way "https://sandbox.payfabric.com/V2/Web/Wallet/create?Customer=AARONFIT0001&Tender=CreditCard&token=@token" to open hosted create wallet page.(Tender=CreditCard|ECheck)
+* Open edit wallet page: Build your URL in this way: "https://sandbox.payfabric.com/V2/Web/Wallet/edit?card=@cardID&token=@token" to open hosted edit wallet page.
+* Open hosted payment page: Then build your URL in this way: "https://sandbox.payfabric.com/V2/Web/Transaction/Process?key=@trxkey&token=@token
