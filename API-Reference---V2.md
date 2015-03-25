@@ -657,3 +657,15 @@ Pre-condition:
 ![Hosted edit wallet page](https://s3-us-west-1.amazonaws.com/github-screenshot-repository/v2/HostedEditWalletPage.png "Hosted edit wallet page") 
 * Open hosted payment page: Then build your URL in this way: "https://sandbox.payfabric.com/V2/Web/Transaction/Process?key=@trxkey&token=@token
 ![Hosted payment page](https://s3-us-west-1.amazonaws.com/github-screenshot-repository/v2/HostedPaymentPage.png "Hosted payment page") 
+
+### Parameters for Hosted Payment Page
+
+| QueryString| Description | 
+| ------------- | :------------- | 
+|&Country=US&Street1=123&Street2=456&Street3=789&City=CA&State=CA&Zip=12345&Email=jason.zhao@nodus.com&Phone=13862037631|This query string can pass billing address to hosted create wallet page and hosted payment page, but for hosted payment page, this query string only works when there is no selected card.|
+|&USEDEFAULTWALLET|When the value is 0, then the default wallet won't load out while open hosted payment page. And if you set the value as 1 or don't use this parameter, then PayFabric will load the default wallet on hosted payment page by default.|
+|&tempsave|When the value is 1, then user can only save the transaction on hosted payment page.|
+|&cardswipe|When the value is true, then PayFabric will start processing the transaction after user swipe the card.|
+|&themename|This parameter is to support If the value is an existing theme name, then checkout page will use this theme; If the value is an unexisting theme name, then checkout page will use the device default theme.|
+
+
