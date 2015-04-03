@@ -128,7 +128,7 @@ The Transaction object represents a single transaction that will pass through Pa
 | ReqOriginid          | String | Required for ``Void`` and ``Ship`` transactions. |varchar(64)|
 | ReqTrxTag            | String | Required by FirstData for ``Void``,``Ship`` and reference ``Credit`` transactions. |varchar(64)|
 | TrxResponse          | [Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#transaction-response) | Transaction response from Payment Gateway. |
-| Document | [Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#document) | Level 2/3 transaction fields, as well as User Defined fields. |
+| Document | [Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#document) | Level 2/3 transaction fields, as well as User Defined fields. |nvarchar(max)|
 | ReferenceTrxs        | Array  | Array of a [Simple Transaction Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#sto) which represents the original transactions. Value is Set if this transaction is a reference transaction.|
 | TrxUserDefine1       | String | User Defined field 1 |nvarchar(256)|
 | TrxUserDefine2       | String | User Defined field 2 |nvarchar(256)|
