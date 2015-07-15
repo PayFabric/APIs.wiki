@@ -668,4 +668,3 @@ Hosted payment page accepts below query string to satisfy some specific situatio
 |tempsave|When the value is 1, then user can only save the transaction on hosted payment page.|
 |cardswipe|When the value is true, then PayFabric will start processing the transaction automatically once user swipe the card. But still user can enter card info manually by click Cancel button on the pop up card swipe message box.|
 |themename|This parameter is to support 3rd party dynamically pass into theme name via query string. If the value is an existing theme name, then checkout page will use this theme; If the value is an nonexistent theme name, then checkout page will use the device default theme.|
-|useshipping|PayFabric will load the shipping address used last time on hosted payment page by default, This parameter is to support 3rd party application choose if they want to load the shipping address automatically. useshipping=0, then PF won't load the shipping address.|
