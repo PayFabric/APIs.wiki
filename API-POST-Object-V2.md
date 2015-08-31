@@ -22,8 +22,7 @@ Address objects represent the shipping or billing address of a customer. This ob
 | Attribute  | Data Type| Definition|Max Length|
 | :-----------|:---------| :---------| :---------|
 | ID*    | Guid | Unique ID of the address record | 36 |
-*Required
-See [Addresses API](https://github.com/PayFabric/APIs#addresses) to return existing address objects.
+*Required - See [Addresses API](https://github.com/PayFabric/APIs#addresses) to return existing address objects.
 
 ##Card
 The Card object represents a Credit Card or ECheck of a customer.
@@ -60,8 +59,7 @@ The Card object represents a Credit Card or ECheck of a customer.
 | Attribute  | DataType  | Definition|Max Length|
 | :-----------------|:-------------| :---------| :---------|
 | ID* | Guid | Unique ID of the card record | 36 |
-*Required
-See [Wallet API](https://github.com/PayFabric/APIs#wallets--credit-cards--echecks) to return existing wallet objects.
+*Required - See [Wallet API](https://github.com/PayFabric/APIs#wallets--credit-cards--echecks) to return existing wallet objects.
 
 ##CardHolder
 The cardholder object represents the owner of a credit card or ECheck. This object is always included as a child object of the [Card](https://github.com/PayFabric/APIs/wiki/API-POST-Object-V2#card) object.
@@ -94,7 +92,7 @@ The Document object is used to represent additional invoice, order, or other Lev
 | Attribute       | DataType | Definition |
 | :-----------    |:---------| :---------| 
 | Head            | Array | An array of key-value pairs. Usually, the key-value pairs represent the level 2 fields to submit to the gateway.| 
-| Lines           | Array | An array of [Line Object](https://github.com/PayFabric/APIs/wiki/API-POST-Object-V2#documentLine).  The lines objects contain columns which usually represent the level 3 fields to submit to the gateway. |
+| Lines           | Array | An array of [Line Object](https://github.com/PayFabric/APIs/wiki/API-POST-Object-V2#document-line).  The lines objects contain columns which usually represent the level 3 fields to submit to the gateway. |
 | UserDefined     | Array | An array of up to 50 key value pairs can be stored in this object. | 
 
 ##Document Line
