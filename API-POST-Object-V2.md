@@ -2,7 +2,7 @@
 PayFabric uses JSON objects to send and receive client data. This is the official reference documentation for JSON objects used during POSTing to PayFabric REST API.
 
 ## Address
-Address objects represent the shipping or billing address of a customer. This object may be included as a child attribute of other JSON objects (such as [Card](https://github.com/PayFabric/APIs/wiki/API-Object-V2#card)).
+Address objects represent the shipping or billing address of a customer. This object may be included as a child attribute of other JSON objects (such as [Card](https://github.com/PayFabric/APIs/wiki/API-POST-Object-V2#card)).
 
 ### To Create New Address
 | Attribute  | Data Type| Definition|Max Length|
@@ -26,7 +26,7 @@ Address objects represent the shipping or billing address of a customer. This ob
 See [Addresses API](https://github.com/PayFabric/APIs#addresses) to return existing address objects.
 
 ##Card
-The Card object represents a Credit Card or eCheck of a customer.
+The Card object represents a Credit Card or ECheck of a customer.
 
 ### To Create New Card or ECheck
 | Attribute  | DataType  | Definition|Max Length|
@@ -43,8 +43,8 @@ The Card object represents a Credit Card or eCheck of a customer.
 | IsDefaultCard   | Boolean | Indicates whether this is the primary card of the customer. Default value is ``False``. | bit, not null| 
 | IsLocked        | Boolean | Indicates whether the card is locked. Default value is ``False``.| bit, null |
 | IsSaveCard      | Boolean | Indicates whether to save this card in the customer's wallet. This attribute is only valid and should only be included in the object when using [Create and Submit a Transaction by Transaction Object](https://github.com/PayFabric/APIs/wiki/API-Reference---V2#create-and-submit-a-transaction-by-transaction-object). |  
-| CardHolder*      | [Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#cardholder) | Cardholder object. |  
-| Billto*          | [Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#address) | Address object. The required rule of address object will apply once if it is not NULL.| 
+| CardHolder*      | [Object](https://github.com/PayFabric/APIs/wiki/API-POST-Object-V2#cardholder) | Cardholder object. |  
+| Billto*          | [Object](https://github.com/PayFabric/APIs/wiki/API-POST-Object-V2#address) | Address object. The required rule of address object will apply once if it is not NULL.| 
 | Identifier      | String | A client-defined identifier for this card. Developer can send a flag value to identify this card |  nvarchar(32)|
 | UserDefined1    | String | User-defined field 1. Developer can store additional data in this field. |nvarchar(256)|  
 | UserDefined2    | String | User-defined field 2. Developer can store additional data in this field. | nvarchar(256)| 
@@ -64,7 +64,7 @@ The Card object represents a Credit Card or eCheck of a customer.
 See [Wallet API](https://github.com/PayFabric/APIs#wallets--credit-cards--echecks) to return existing wallet objects.
 
 ##CardHolder
-The cardholder object represents the owner of a credit card or ECheck. This object is always included as a child object of the [Card](https://github.com/PayFabric/APIs/wiki/API-Object-V2#card) object.
+The cardholder object represents the owner of a credit card or ECheck. This object is always included as a child object of the [Card](https://github.com/PayFabric/APIs/wiki/API-POST-Object-V2#card) object.
 
 PayFabric encrypts the attributes "DriverLicense" and "SSN" before storing them.
 
@@ -94,7 +94,7 @@ The Document object is used to represent additional invoice, order, or other Lev
 | Attribute       | DataType | Definition |
 | :-----------    |:---------| :---------| 
 | Head            | Array | An array of key-value pairs. Usually, the key-value pairs represent the level 2 fields to submit to the gateway.| 
-| Lines           | Array | An array of [Line Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#documentLine).  The lines objects contain columns which usually represent the level 3 fields to submit to the gateway. |
+| Lines           | Array | An array of [Line Object](https://github.com/PayFabric/APIs/wiki/API-POST-Object-V2#documentLine).  The lines objects contain columns which usually represent the level 3 fields to submit to the gateway. |
 | UserDefined     | Array | An array of up to 50 key value pairs can be stored in this object. | 
 
 ##Document Line
@@ -115,17 +115,17 @@ The Transaction object represents a single transaction that will pass through Pa
 | Amount*         | Decimal| Transaction amount to 2 decimal points | money |
 | Customer*       | String | Customer ID | nvarchar(128) |  
 | Currency*       | String | Currency code, such as ``USD``. | varchar(16)|
-| Card*  | [Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#card) | Card object. |  
+| Card*  | [Object](https://github.com/PayFabric/APIs/wiki/API-POST-Object-V2#card) | Card object. |  
 | SetupId*        | String | Gateway account profile name. This name is configurable and is defined by the client on the PayFabric web portal. |nvarchar(64)|  
 | Tender*         | String | Tender type. Valid values are ``CreditCard``, ``ECheck``. |nvarchar(64)|  
 | Type*           | String | Transaction type. Valid values are ``Sale``,``Book``,``Ship``,``Void``,``Credit``, ``Force``. | nvarchar(64) |
 | BatchNumber     | String | Batch number for saving this transaction into a PayFabric batch to be processed on PayFabric portal. | varchar(64)|
-| Shipto   | [Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#address)| Address object. |
+| Shipto   | [Object](https://github.com/PayFabric/APIs/wiki/API-POST-Object-V2#address)| Address object. |
 | ReqAuthCode          | String | Required for ``Force`` transactions. |varchar(64)|
 | ReqOriginid          | String | Required for ``Void`` and ``Ship`` transactions. |varchar(64)|
 | ReqTrxTag            | String | Required by FirstData for ``Void``,``Ship`` and reference ``Credit`` transactions. |varchar(64)|
-| Document | [Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#document) | Level 2/3 transaction fields, as well as User Defined fields. | nvarchar(max) |
-| ReferenceTrxs        | Array  | Array of a [Simple Transaction Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#sto) which represents the original transactions. Value is Set if this transaction is a reference transaction.|
+| Document | [Object](https://github.com/PayFabric/APIs/wiki/API-POST-Object-V2#document) | Level 2/3 transaction fields, as well as User Defined fields. | nvarchar(max) |
+| ReferenceTrxs        | Array  | Array of a [Simple Transaction Object](https://github.com/PayFabric/APIs/wiki/API-POST-Object-V2#sto) which represents the original transactions. Value is Set if this transaction is a reference transaction.|
 | TrxUserDefine1       | String | User Defined field 1 |nvarchar(256)|
 | TrxUserDefine2       | String | User Defined field 2 |nvarchar(256)|
 | TrxUserDefine3       | String | User Defined field 3 |nvarchar(256)|
