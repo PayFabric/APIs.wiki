@@ -56,10 +56,10 @@ The Card object represents a Credit Card or eCheck of a customer.
 | CardHolder*      | [Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#cardholder) | Cardholder object. |  
 | Billto          | [Object](https://github.com/PayFabric/APIs/wiki/API-Object-V2#address) | Address object. The required rule of address object will apply once if it is not NULL.| 
 | Identifier      | String | A client-defined identifier for this card. Developer can send a flag value to identify this card |  nvarchar(32)|
-| UserDefined1    | String | User-defined field 1. Developer can store additional data in this field. |nvarchar(256)|  
-| UserDefined2    | String | User-defined field 2. Developer can store additional data in this field. | nvarchar(256)| 
-| UserDefined3    | String | User-defined field 3. Developer can store additional data in this field. |  nvarchar(256)|
-| UserDefined4    | String | User-defined field 4. Developer can store additional data in this field. | nvarchar(256)|
+| UserDefine1    | String | User-defined field 1. Developer can store additional data in this field. |nvarchar(256)|  
+| UserDefine2    | String | User-defined field 2. Developer can store additional data in this field. | nvarchar(256)| 
+| UserDefine3    | String | User-defined field 3. Developer can store additional data in this field. |  nvarchar(256)|
+| UserDefine4    | String | User-defined field 4. Developer can store additional data in this field. | nvarchar(256)|
 | Connector       | String | The gateway name defined by PayFabric, Such as FirstData GGe4,Payflowpro, Paymentech. This field will be set only if this card is a tokenized value for a specific gateway, such as FirstData or Paypal|nvarchar(64)|
 | GatewayToken    | String | Gateway token. PayFabric send this value to gateway for processing a transaction|varchar(32)|
 | IssueNumber     | String | This field is required for UK debit cards|nvarchar(64)|
