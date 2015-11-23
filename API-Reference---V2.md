@@ -638,33 +638,3 @@ In the URL of this resource you must provide one parameter, ``id``. ``id`` is th
 * Request Payload: N/A
 * Sample Code: [`C#`](https://github.com/PayFabric/APIs/blob/v2/net40/ShippingAddress/Retrieve.cs) 
 * Response: [Address](https://github.com/PayFabric/APIs/wiki/API-Object-v2#address)
-
-## Hosted Payment Page
-This section documents how to embed PayFabric hosted payment page to your own app.
-
-### Embed PayFabric Hosted Payment Page into your application.
-Pre-condition:
-> 
-1. Check [Create token](https://github.com/PayFabric/APIs/blob/v2/README.md#authentication) to generate a token. Assume token value is @token.
-> 
-2. Check [Add a Card into Wallet](https://github.com/PayFabric/APIs/wiki/API-Reference---V2#create-a-credit-card) to create a new card. Assume ID is @cardID.
-> 
-3. Check [Create a New Transaction](https://github.com/PayFabric/APIs/wiki/API-Reference---V2#create-a-transaction) to create a transaction. Assume the transaction key is @trxkey.
-
-* Open create wallet page: Build your URL in this way "https://sandbox.payfabric.com/V2/Web/Wallet/create?Customer=AARONFIT0001&Tender=CreditCard&token=@token" to open hosted create wallet page.(Tender=CreditCard|ECheck)
-![Hosted create wallet page](https://s3-us-west-1.amazonaws.com/github-screenshot-repository/v2/HostedCreateWalletPage.png "Hosted create wallet page") 
-* Open edit wallet page: Build your URL in this way: "https://sandbox.payfabric.com/V2/Web/Wallet/edit?card=@cardID&token=@token" to open hosted edit wallet page.
-![Hosted edit wallet page](https://s3-us-west-1.amazonaws.com/github-screenshot-repository/v2/HostedEditWalletPage.png "Hosted edit wallet page") 
-* Open hosted payment page: Then build your URL in this way: "https://sandbox.payfabric.com/V2/Web/Transaction/Process?key=@trxkey&token=@token
-![Hosted payment page](https://s3-us-west-1.amazonaws.com/github-screenshot-repository/v2/HostedPaymentPage.png "Hosted payment page") 
-
-### Query string for Hosted Payment Page
-Hosted payment page accepts below query string to satisfy some specific situations. You can use below query string by add them to your hosted payment page URL and connect with '&'.
-> 
-| QueryString| Description | 
-| :------------- | ------------- | 
-|Country=&Street1=&Street2=&Street3=<br/>&City=&State=&Zip=&Email=&Phone= |This query string can pass billing address to hosted create wallet page and hosted payment page, but for hosted payment page, this query string only works when there is no selected card.|
-|USEDEFAULTWALLET|When the value is 0, then the default wallet won't load out while open hosted payment page. And if you set the value as 1 or don't use this parameter, then PayFabric will load the default wallet on hosted payment page by default.|
-|tempsave|When the value is 1, then user can only save the transaction on hosted payment page.|
-|cardswipe|When the value is true, then PayFabric will start processing the transaction automatically once user swipe the card. But still user can enter card info manually by click Cancel button on the pop up card swipe message box.|
-|themename|This parameter is to support 3rd party dynamically pass into theme name via query string. If the value is an existing theme name, then checkout page will use this theme; If the value is an nonexistent theme name, then checkout page will use the device default theme.|
