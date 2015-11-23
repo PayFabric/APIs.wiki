@@ -116,7 +116,7 @@ The Transaction object represents a single transaction that will pass through Pa
 | Card*  | [Object](https://github.com/PayFabric/APIs/wiki/API-Objects#card) | Card object. If you are using an existing card, you only need to specify the ID of the card. If using a new card then all fields are required. |  
 | SetupId*        | String | Gateway account profile name. This name is configurable and is defined by the client on the PayFabric web portal. |  
 | Tender*         | String | Tender type. Valid values are ``CreditCard``, ``ECheck``. |  
-| Type*           | String | Transaction type. Valid values are ``Sale``,``Book``,``Ship``,``Void``,``Credit``. |  
+| Type*           | String | Transaction type. Valid values are ``Sale``,``Book``,``Ship``,``Void``,``Credit``.  For more information on PayFabric Transaction Types, see our [guide](https://github.com/PayFabric/Portal/wiki/Transaction-Types). |  
 | BatchNumber     | String | Batch number name. For submitting multiple transactions in a single batch. |  
 | ModifiedOn      | Date| Timestamp indicating when this transaction was last modified. |  
 | Shipto   | [Object](https://github.com/PayFabric/APIs/wiki/API-Objects#address) | Address object. The required rule of address object will apply once if it is not NULL.| 
