@@ -13,47 +13,51 @@ When submitting a [Transaction](https://github.com/PayFabric/APIs/wiki/API-Objec
   ... ...
 
   "Document": {
-    "Head": {
-      "InvoiceNumber": "INV14-98870",
-      "PONumber": "PUR14-009872",
-      "DiscountAmount": "200.00",
-      "DutyAmount": "0.00",
-      "FreightAmount": "24.00",
-      "HandlingAmount": "20.00",
-      "TaxExempt": "N",
-      "TaxAmount": "400.00",
-      "ShipFromZip": "92806",
-      "ShipToZip": "92806",
-      "OrderDate": "01/01/2014",
-      "VATTaxAmount": "",
-      "VATTaxRate": ""
-    },
+    "Head": [
+      { "Name": "InvoiceNumber", "Value": "INV14-98870" },
+      { "Name": "PONumber", "Value": "PUR14-009872" },
+      { "Name": "DiscountAmount", "Value": "200.00" },
+      { "Name": "DutyAmount", "Value": "0.00" },
+      { "Name": "FreightAmount", "Value": "24.00" },
+      { "Name": "HandlingAmount", "Value": "20.00" },
+      { "Name": "TaxExempt", "Value": "N" },
+      { "Name": "TaxAmount", "Value": "400.00" },
+      { "Name": "ShipFromZip", "Value": "92806" },
+      { "Name": "ShipToZip", "Value": "92806" },
+      { "Name": "OrderDate", "Value": "01/01/2014" },
+      { "Name": "VATTaxAmount", "Value": "" },
+      { "Name": "VATTaxRate", "Value": "" }
+    ],
     "Lines": [
       {
-        "ItemCommodityCode": "24X BIKE",
-        "ItemProdCode": "B872",
-        "ItemUPC": "B872",
-        "ItemUOM": "SET",
-        "ItemDesc": "Mountain Bicycle",
-        "ItemAmount": "2000.00",
-        "ItemCost": "112.00",
-        "ItemDiscount": "100.00",
-        "ItemFreightAmount": "12.00",
-        "ItemHandlingAmount": "10.00",
-        "ItemQuantity": "10",
+        "Columns": [
+          { "Name": "ItemCommodityCode", "Value": "24X BIKE" },
+          { "Name": "ItemProdCode", "Value": "B872" },
+          { "Name": "ItemUPC", "Value": "B872" },
+          { "Name": "ItemUOM", "Value": "SET" },
+          { "Name": "ItemDesc", "Value": "Mountain Bicycle" },
+          { "Name": "ItemAmount", "Value": "2000.00" },
+          { "Name": "ItemCost", "Value": "112.00" },
+          { "Name": "ItemDiscount", "Value": "100.00" },
+          { "Name": "ItemFreightAmount", "Value": "12.00" },
+          { "Name": "ItemHandlingAmount", "Value": "10.00" },
+          { "Name": "ItemQuantity", "Value": "10" }
+        ]
       },
       {
-        "ItemCommodityCode": "12X BIKE",
-        "ItemProdCode": "B0654",
-        "ItemUPC": "B0654",
-        "ItemUOM": "SET",
-        "ItemDesc": "City Bicycle",
-        "ItemAmount": "2000.00",
-        "ItemCost": "80.00",
-        "ItemDiscount": "100.00",
-        "ItemFreightAmount": "12.00",
-        "ItemHandlingAmount": "10.00",
-        "ItemQuantity": "20",
+        "Columns": [
+          { "Name": "ItemCommodityCode", "Value": "12X BIKE" },
+          { "Name": "ItemProdCode", "Value": "B0654" },
+          { "Name": "ItemUPC", "Value": "B0654" },
+          { "Name": "ItemUOM", "Value": "SET" },
+          { "Name": "ItemDesc", "Value": "City Bicycle" },
+          { "Name": "ItemAmount", "Value": "2000.00" },
+          { "Name": "ItemCost", "Value": "80.00" },
+          { "Name": "ItemDiscount", "Value": "100.00" },
+          { "Name": "ItemFreightAmount", "Value": "12.00" },
+          { "Name": "ItemHandlingAmount", "Value": "10.00" },
+          { "Name": "ItemQuantity", "Value": "20" }
+        ]
       }
     ]
   }
