@@ -46,7 +46,7 @@ The Card object represents a Credit Card or eCheck of a customer.
 | ExpDate*         | String | Expiration date of the credit card in the format of MMYY. Only valid for credit cards. | varchar(4)| 
 | CVC             | String | CVC code. Only valid for credit cards. |Don't save this cvv2|  
 | CheckNumber*     | String | Check number. Only valid for eChecks. | varchar(128)| 
-| AccountType*     | String | eCheck account type. Only valid for eCheck accounts. | varchar(32)| 
+| AccountType*     | String | eCheck account type, valid values are *Checking* and *Savings*. Only valid for eCheck accounts. | varchar(32)| 
 | Aba*             | String | Bank Routing Number. Only valid for eChecks. | varchar(64)| 
 | CardName        | String | Type of credit card: ``Visa``, ``Mastercard``, ``Discover``,``JCB``,``American Express``,``Diners Club``. Only valid for credit cards. | nvarchar(16)|
 | IsDefaultCard   | Boolean | Indicates whether this is the primary card of the customer. Default value is ``False``. | bit, not null| 
